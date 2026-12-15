@@ -159,13 +159,9 @@ BEGIN
                   AND c.conname = 'domain_events_schema_version_nonempty_ck'
                   AND c.contype = 'c' AND c.convalidated
                   AND c.conkey = ARRAY[schema_version_attnum]::smallint[]
-                  AND pg_catalog.regexp_replace(
-                      pg_catalog.lower(pg_catalog.pg_get_constraintdef(c.oid)),
-                      '[[:space:]()]', '', 'g'
-                  ) IN (
-                      $expected_check$check(schema_version<>''::text)$expected_check$,
-                      $expected_check$check(schema_version<>'')$expected_check$
-                  )
+                  -- Compare canonical PG18 output verbatim; never strip quoted literal bytes.
+                  AND pg_catalog.pg_get_constraintdef(c.oid) =
+                      $expected_check$CHECK ((schema_version <> ''::text))$expected_check$
            ) THEN
             RAISE EXCEPTION 'raw.domain_events.schema_version has partial or incompatible state; refusing migration';
         END IF;

@@ -1,0 +1,3471 @@
+{
+  "issue": "PDK-M04-S05",
+  "scope": "Main current-source offline unit recheck; integration tags absent, credentials excluded",
+  "revision": "f2213106aadd4f2a0e9bfe83639d2a29b8633538",
+  "argv": [
+    "go",
+    "test",
+    "-json",
+    "./internal/governance/application",
+    "./internal/governance/port",
+    "./internal/storage/postgres",
+    "-count=1"
+  ],
+  "exit": 0,
+  "passed_tests": [
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestRolloutDeadlineBatchBounds"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestRolloutTransactionPortContract"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestRolloutSnapshotCarriesCompleteMonitoringFence"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestTransactionRolledBackPreservesJoinedCause"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestCommitOutcomeUnknownPreservesJoinedCause"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestDatabaseTimeDelegatesResultAndError"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestFakeTransactorSharesTransactionAndPropagatesCallbackError"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestStaleWriteSentinelIsStable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestReceiptExpiryRetainsOriginalTerminalIdentity"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestCapabilityProbeTypedContract/observation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestCapabilityProbeTypedContract/probe_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestCapabilityProbeTypedContract/cancellation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestCapabilityProbeTypedContract"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/request_work_order"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/request_worker"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/request_session"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/work_order"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/policy_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/bundle_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/profile_id"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/profile_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/expected_worker"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/expected_session"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/expected_profile"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/expected_profile_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/environment_id"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/environment_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/zero_max_age"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/negative_max_age"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/nil_required"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/inadequate_required"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/duplicate_required"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement/unknown_required"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPolicyValidatesEveryPinBeforeMeasurement"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPortsCarryOnlyIdentityAndSelectedBinding/success"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPortsCarryOnlyIdentityAndSelectedBinding/unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPortsCarryOnlyIdentityAndSelectedBinding/canceled"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSandboxPortsCarryOnlyIdentityAndSelectedBinding"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestSafetyGateCredentialCapabilityIsMandatoryAndReadOnly"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestWorkerCredentialStoreHasNoIssuerMutationCapability"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/port",
+      "test": "TestWorkerEnrollmentPortCannotManufactureVerifiedProof"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinRejectsCallerTransactionInputsWithoutNesting/nil_transaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinRejectsCallerTransactionInputsWithoutNesting/nil_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinRejectsCallerTransactionInputsWithoutNesting/cancelled"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinRejectsCallerTransactionInputsWithoutNesting/invalid_key_ID"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinRejectsCallerTransactionInputsWithoutNesting/expired"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinRejectsCallerTransactionInputsWithoutNesting/resolved_key_ID_mismatch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinRejectsCallerTransactionInputsWithoutNesting"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert/valid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert/resolver_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert/time_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert/expired"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert/bad_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert/bad_key_id"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert/changed_bundle"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationOrdersVerificationBeforeSingleInsert"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinUsesCallerTransaction/success"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinUsesCallerTransaction/resolver_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinUsesCallerTransaction/time_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinUsesCallerTransaction/signature_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinUsesCallerTransaction/bundle_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestBundleRegistrationWithinUsesCallerTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/valid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/cancel_during_probe"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/missing"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/duplicate"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/extra"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/malformed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/claim"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/attestation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/expiry_boundary"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/future"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/wrong_worker"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations/wrong_session"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceValidatesObservations"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe/nil_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe/canceled"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe/nil_service"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe/nil_probe"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe/invalid_request"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe/zero_evaluation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe/malformed_evaluation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceRejectsBeforeProbe"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCapabilityEvidenceServiceSnapshotsRequest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCheckpointServiceSubmitsAndVerifies"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCheckpointServiceRejectsBadResultAndStoreError"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestConsumerInboxProcessorAppliesAndDeduplicatesDeliveries"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestConsumerInboxProcessorRejectsInvalidInputWithoutStoreCall/empty_consumer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestConsumerInboxProcessorRejectsInvalidInputWithoutStoreCall/untrimmed_consumer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestConsumerInboxProcessorRejectsInvalidInputWithoutStoreCall/invalid_zero_Event"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestConsumerInboxProcessorRejectsInvalidInputWithoutStoreCall"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestConsumerInboxProcessorPropagatesStoreFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestFailureKindsAreStable/STALE"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestFailureKindsAreStable/BUSY"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestFailureKindsAreStable/FORBIDDEN"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestFailureKindsAreStable/INVALID"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestFailureKindsAreStable/RETRYABLE"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestFailureKindsAreStable/UNKNOWN_COMMIT"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestFailureKindsAreStable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureRequiresRollbackForSQLState/40001"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureRequiresRollbackForSQLState/40P01"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureRequiresRollbackForSQLState/55P03"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureRequiresRollbackForSQLState/42501"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureRequiresRollbackForSQLState"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/lock_unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/approval"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/bundle_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/frozen_authorization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/safe_stopped_authorization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/identifier"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/canonical_input"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/no_change"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/deadlock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/unknown_commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/unknown_commit_serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/unknown_commit_deadlock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/unknown_overrides_stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation/unknown_overrides_rollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureMappingsAndCausePreservation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNormalizeCommandFailureLeavesUnmatchedErrorsIdentical"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCommandFailurePreservesTypedCauseAndExplicitClassification"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringDecisionEqualClockReplayAndImmutableEvidence"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringGateEvidenceCanonicalAndOrderIndependent"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringDecisionBoundariesAndSafeOnlyExits/early_pass"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringDecisionBoundariesAndSafeOnlyExits/fresh_boundary_pass"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringDecisionBoundariesAndSafeOnlyExits/fresh_late_pass"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringDecisionBoundariesAndSafeOnlyExits/fail"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringDecisionBoundariesAndSafeOnlyExits/invalid_gate_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringDecisionBoundariesAndSafeOnlyExits"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringExpiredHoldCannotBeRevived"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/scope_lock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/rollout_lock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/roots_lock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/DB_clock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/scope_CAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/rollout_CAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/MonitoringDecisionRecorded"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/MonitoringTerminated"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/receipt"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit/commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringFailuresRollBackDecisionReceiptAndExit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite/revision"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite/scope_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite/security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite/roots"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite/overflow"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite/clock_backwards"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite/zero_DB_clock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringStaleMalformedAndOverflowDoNotWrite"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringUnknownCommitReconcilesWithoutIncrement"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringEventCompositeIdentityIsUnambiguous"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestMonitoringNilAndCancelled"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayOfflineSessionDeniesWithoutCallingPorts"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayMissingPortsFailClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayAuthorizationFailureDoesNotDispatchAndSanitizes"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayOnlineAuthorizationDispatchesExactlyOnce"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayInvalidIdentityFailsClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayAuthorizerCannotMutateDispatchedRequest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayAdapterErrorHasUnknownOutcomeAndIsSanitized"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestGatewayInvalidContextFailsClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSlowUnavailableReadUsesPostReadTime/exact_deadline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSlowUnavailableReadUsesPostReadTime/past_deadline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSlowUnavailableReadUsesPostReadTime/still_before_deadline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSlowUnavailableReadUsesPostReadTime"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSuccessfulReadUsesPostReadDeadline/HIGH_exact_deadline_denied"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSuccessfulReadUsesPostReadDeadline/HIGH_past_deadline_denied"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSuccessfulReadUsesPostReadDeadline/LOW_exact_deadline_denied"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSuccessfulReadUsesPostReadDeadline/LOW_past_deadline_denied"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSuccessfulReadUsesPostReadDeadline/LOW_before_deadline_cached"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerSuccessfulReadUsesPostReadDeadline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerDenialPreventsExternalEffect"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerHighAlwaysReadsAndFailsClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerLowOutageUntilExactLeaseDeadline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerRecoveryRefreshAndInvalidate/fresh_allow_refreshes"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerRecoveryRefreshAndInvalidate/fresh_deny_invalidates"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerRecoveryRefreshAndInvalidate"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerKeySeparatesEpochDigestAndAction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerClockRewindInvalidatesCache"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerRejectsContextNilMalformedAndTypedNil"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerUnavailableOnlyAndContextCancelInvalidate"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestCachedAuthorizerOverflowAndPayloadIsolation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestOutboxDispatcherDispatchOnceAcknowledgesPublishedEvent"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestOutboxDispatcherRetryUsesSanitizedCode"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestOutboxDispatcherReportsStaleClaimAfterPublish"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestOutboxDispatcherListensBeforePollingAndPollsAfterTimeout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNewOutboxDispatcherRejectsInvalidConfiguration"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/forbidden"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/busy"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/retryable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/unclassified"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/unknown_beats_forbidden"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization/known_aborted_ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptFailureTaxonomyAndSanitization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptOnlyExplicitPreWriteDenialsCanCommit/lookup"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptOnlyExplicitPreWriteDenialsCanCommit/insert"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptOnlyExplicitPreWriteDenialsCanCommit/commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptOnlyExplicitPreWriteDenialsCanCommit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptDigestPrecedesExpiryForEveryTerminalStatus/SUCCEEDED/modified=false"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptDigestPrecedesExpiryForEveryTerminalStatus/SUCCEEDED/modified=true"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptDigestPrecedesExpiryForEveryTerminalStatus/REJECTED/modified=false"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptDigestPrecedesExpiryForEveryTerminalStatus/REJECTED/modified=true"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptDigestPrecedesExpiryForEveryTerminalStatus"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptSuccessfulEnvelopeAndHistoricalCompatibility"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptRejectsMalformedOrUnsafeNegativeResponses"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptProjectionDoesNotTrustExternallyConstructedErrorDetail"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestReceiptSuccessfulReplayReadFailureRollsBackAndPreservesCause"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryRequiresConfirmedRollback/40001/marked=false"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryRequiresConfirmedRollback/40001/marked=true"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryRequiresConfirmedRollback/40P01/marked=false"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryRequiresConfirmedRollback/40P01/marked=true"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryRequiresConfirmedRollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40001/sentinel"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40001/typed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40001/normalized"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40001/sentinel_after_typed_retryable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40001/joined_typed_unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40001/nested_typed_unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40P01/sentinel"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40P01/typed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40P01/normalized"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40P01/sentinel_after_typed_retryable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40P01/joined_typed_unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit/40P01/nested_typed_unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNeverRetriesUnknownCommit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryUnknownCommitSurvivesContextCancellation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNormalizedKnownAbortRemainsRetryable/40001"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNormalizedKnownAbortRemainsRetryable/40P01"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryNormalizedKnownAbortRemainsRetryable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryEventuallySucceeds"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryWrappedRetryableSQLStatesRetryWholeTransaction/40001"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryWrappedRetryableSQLStatesRetryWholeTransaction/40P01"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryWrappedRetryableSQLStatesRetryWholeTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryStopsOnNonretryableErrorOnce"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryStopsAtMaximumAttemptsAndPreservesFinalError"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryCancellationDuringBackoff"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryUnknownSQLStateOnce"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryDoesNotSilentlySwallowWaitFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRetryZeroAttemptsDoesNotInvokeCallback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperObservationFreshnessAndHoldBudget/no_pass"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperObservationFreshnessAndHoldBudget/early_pass"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperObservationFreshnessAndHoldBudget/fresh_pass"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperObservationFreshnessAndHoldBudget/expired_hold"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperObservationFreshnessAndHoldBudget/paused_hold"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperObservationFreshnessAndHoldBudget/extended_hold_expired"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperObservationFreshnessAndHoldBudget"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperConcurrentFencingAndShortTransactions"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFencesChangedDecisionAndExtension/decision"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFencesChangedDecisionAndExtension/extension"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFencesChangedDecisionAndExtension"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperRollbackUsesVerifiedLKGOrSafeBaseline/usable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperRollbackUsesVerifiedLKGOrSafeBaseline/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperRollbackUsesVerifiedLKGOrSafeBaseline/unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperRollbackUsesVerifiedLKGOrSafeBaseline/wrong_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperRollbackUsesVerifiedLKGOrSafeBaseline/verifier_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperRollbackUsesVerifiedLKGOrSafeBaseline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/scope_lock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/rollout_lock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/roots_lock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/DB_clock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/scope_CAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/rollout_CAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/MonitoringDecisionRecorded"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/MonitoringTerminated"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden/commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperFailuresAreAtomicAndNotHidden"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperBoundsClockAndCancellation/overfull"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperBoundsClockAndCancellation/malformed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperBoundsClockAndCancellation/list_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperBoundsClockAndCancellation/cancelled"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperBoundsClockAndCancellation/early_DB_clock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperBoundsClockAndCancellation/unknown_commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperBoundsClockAndCancellation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutDeadlineReaperRunCancellationAndFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestDistinctProposalsUseProposalAggregates"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestNewRolloutServiceValidatesAndPinsDeepCopy"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutRequestsDoNotAcceptKernelSubstitutionAndContextsBindDigest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutRequestDigestsBindOperationAndExpectedState"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutProductionDigestsBindBundleAndReplayBeforeWrites/propose/payload"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutProductionDigestsBindBundleAndReplayBeforeWrites/propose/schema"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutProductionDigestsBindBundleAndReplayBeforeWrites/start/payload"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutProductionDigestsBindBundleAndReplayBeforeWrites/start/schema"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutProductionDigestsBindBundleAndReplayBeforeWrites/promote/payload"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutProductionDigestsBindBundleAndReplayBeforeWrites/promote/schema"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutProductionDigestsBindBundleAndReplayBeforeWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/header"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/missing_signers"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/signer_id"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/signer_key"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/duplicate_signer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/duplicate_key"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/zero_threshold"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/negative_threshold"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/unreachable_threshold"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/missing_tier"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/unsupported_tier"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/duplicate_tier"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/missing_capabilities"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/malformed_capability"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/duplicate_capability"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/issuer_id"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/duplicate_issuer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/unknown_ceiling_capability"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls/duplicate_ceiling_capability"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutConstructorRejectsMalformedPinsBeforeDatabaseCalls"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteMonitoringClockFailureIsAtomic/clock_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteMonitoringClockFailureIsAtomic/zero_clock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteMonitoringClockFailureIsAtomic/commit_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteMonitoringClockFailureIsAtomic"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteUsesSignedContextsAndAdvancesOnlyChangedRoots/candidate_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteUsesSignedContextsAndAdvancesOnlyChangedRoots/transition_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteUsesSignedContextsAndAdvancesOnlyChangedRoots"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_scope"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_state"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_scope_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_missing_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_extra_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_wrong_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_candidate"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_kernel"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_tier"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/resubmitted_candidate_tier"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_proposer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_proposal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/signed_nonce"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/trusted_candidate_proposer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/trusted_transition_proposer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/swapped_trusted_proposers"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/missing_candidate_approvals"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/invalid_candidate_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/candidate_issuer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/candidate_proposal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/candidate_nonce"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/candidate_capability"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/missing_transition_approvals"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/invalid_transition_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/missing_signed_root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/extra_signed_root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/duplicate_signed_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/locked_candidate_on_target"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/locked_candidate_on_other_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites/resubmitted_candidate_differs_from_locked"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteRejectsEverySignedContextMismatchBeforeWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteSignedOperationMustBeCanonicalPROMOTE/ROLLBACK"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteSignedOperationMustBeCanonicalPROMOTE/promote"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteSignedOperationMustBeCanonicalPROMOTE/START_CANARY"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteSignedOperationMustBeCanonicalPROMOTE"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/promote/nil"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/promote/missing"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/promote/extra"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/promote/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/promote/wrong_ID"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/rollback/nil"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/rollback/missing"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/rollback/extra"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/rollback/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites/rollback/wrong_ID"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectNonexactRootEpochMapsBeforeWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/scope_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/rollout_state"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/no_live_rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/other_live_rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/scope_identity"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/rollout_identity"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/rollout_scope"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/missing_locked_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/extra_locked_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/promote/missing_target_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/scope_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/rollout_state"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/no_live_rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/other_live_rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/scope_identity"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/rollout_identity"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/rollout_scope"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/missing_locked_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/extra_locked_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites/rollback/missing_target_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestPromoteAndRollbackRejectLockedStateMismatchBeforeWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutTrustUsesOnlyImmutableConstructorPin/start/caller_mutation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutTrustUsesOnlyImmutableConstructorPin/start/internal_corruption"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutTrustUsesOnlyImmutableConstructorPin/start/request_signed_by_substituted_key"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutTrustUsesOnlyImmutableConstructorPin/promote/caller_mutation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutTrustUsesOnlyImmutableConstructorPin/promote/internal_corruption"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutTrustUsesOnlyImmutableConstructorPin/promote/request_signed_by_substituted_key"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutTrustUsesOnlyImmutableConstructorPin"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryLinksNewRolloutThroughScopeCAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryRejectsStaleEpochsBeforeWrites/scope"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryRejectsStaleEpochsBeforeWrites/security"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryRejectsStaleEpochsBeforeWrites/root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryRejectsStaleEpochsBeforeWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryRejectsWrongTrustedProposerBeforeWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestProposeTwoIDsInOneScopeUseDistinctAggregatesAndCallerTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutRequestTypesExcludeAllKernelTrustFields"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites/usable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites/mismatch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites/revoked_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites/unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites/error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites/missing"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites/cancelled"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRollbackAcceptsExactRootMapAndChecksLKGWithoutIntermediateWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/busy"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/approval"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/serialization_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/deadlock_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/unmarked_lock_unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/unmarked_ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/unmarked_serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/unmarked_deadlock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/unknown_overrides_rollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/propose/unmatched"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/busy"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/approval"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/serialization_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/deadlock_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/unmarked_lock_unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/unmarked_ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/unmarked_serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/unmarked_deadlock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/unknown_overrides_rollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/start/unmatched"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/busy"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/approval"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/serialization_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/deadlock_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/unmarked_lock_unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/unmarked_ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/unmarked_serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/unmarked_deadlock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/unknown_overrides_rollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/promote/unmatched"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/busy"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/approval"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/serialization_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/deadlock_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/unmarked_lock_unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/unmarked_ACL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/unmarked_serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/unmarked_deadlock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/unknown"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/unknown_overrides_rollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures/rollback/unmatched"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutPublicBoundariesNormalizeOnlyKnownFailures"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryBusyFromLockedSlotBeforeAnyWrites/active=rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryBusyFromLockedSlotBeforeAnyWrites/active=other-rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryBusyFromLockedSlotBeforeAnyWrites/active="
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestStartCanaryBusyFromLockedSlotBeforeAnyWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/propose/nil_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/propose/malformed_command"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/start/nil_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/start/malformed_command"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/promote/nil_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/promote/malformed_command"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/rollback/nil_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped/rollback/malformed_command"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutKnownInputAndApprovalFailuresAreTyped"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestProposeKnownMalformedAndUnsupportedInputs/scope"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestProposeKnownMalformedAndUnsupportedInputs/key_ID"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestProposeKnownMalformedAndUnsupportedInputs/bundle"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestProposeKnownMalformedAndUnsupportedInputs/schema"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestProposeKnownMalformedAndUnsupportedInputs"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutCASMismatchAndExpectedValueMismatchAreStale/expected_value"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutCASMismatchAndExpectedValueMismatchAreStale/CAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutCASMismatchAndExpectedValueMismatchAreStale/active_rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutCASMismatchAndExpectedValueMismatchAreStale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutNegativeReceiptReplayConflictAndExpiry/propose"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutNegativeReceiptReplayConflictAndExpiry/start"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutNegativeReceiptReplayConflictAndExpiry/promote"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutNegativeReceiptReplayConflictAndExpiry/rollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestRolloutNegativeReceiptReplayConflictAndExpiry"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateRequiresFreshLeaseInAuthorityTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateRejectsMissingBindingAndStaleGrantBeforeLeaseCheck"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateRollbackEpochBoundaryWithActiveLease"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateReadsAuthorityFreshForEveryCheck/dispatch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateReadsAuthorityFreshForEveryCheck/grant"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateReadsAuthorityFreshForEveryCheck/stale_high-risk_grant"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateReadsAuthorityFreshForEveryCheck"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateFailsClosedOnDatabaseAndFrozen/database_unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateFailsClosedOnDatabaseAndFrozen/frozen"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateFailsClosedOnDatabaseAndFrozen/safe_stopped"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateFailsClosedOnDatabaseAndFrozen"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateTransactorErrorFailsClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateRechecksLeaseAfterCredentialAndIssuerLockWait"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendCurrentRevisionAndReplay"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum/stale_revision"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum/rerecorded_equal_time"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum/expired"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum/duplicate_signer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum/invalid_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum/one_signer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum/security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendRejectsStaleExpiredAndInvalidQuorum"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendAtomicFailuresAndUnknownCommit/DB_clock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendAtomicFailuresAndUnknownCommit/rollout_CAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendAtomicFailuresAndUnknownCommit/MonitoringHoldExtended"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendAtomicFailuresAndUnknownCommit/receipt"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendAtomicFailuresAndUnknownCommit/commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyHoldExtendAtomicFailuresAndUnknownCommit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyRequestDigestUsesJCSCanonicalPayload"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceStopPersistsQuorumTransition"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceReleasePersistsSignedActivation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceFailuresDoNotAttemptCAS/quorum"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceFailuresDoNotAttemptCAS/epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceFailuresDoNotAttemptCAS/state"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceFailuresDoNotAttemptCAS/db"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceFailuresDoNotAttemptCAS"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceTransactionErrors"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceNilInputs"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyReceiptIdempotencyConflictAndValidation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyReceiptTamperedAndSuperseded"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyReceiptDBUnavailableAndStoreFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyServiceAppendEventFailureRollsBackTransitionAndReceipt"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyRequestDigestSignatureOrderAndContent"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyNegativeReceiptsPreserveAuthorizationAndReplay/EMERGENCY_STOP"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyNegativeReceiptsPreserveAuthorizationAndReplay/RELEASE"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyNegativeReceiptsPreserveAuthorizationAndReplay"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetySuccessfulReceiptExpiryDoesNotReapplyTransition"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyMalformedActivationReceiptBindsCompleteRejectedPayload"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSpawnAdmissionFailClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceTrustedContextIssueRevoke"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/issuer_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/wrong_issuer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/empty_issuer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/bad_audience"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/entropy_failure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/db_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/invalid_fingerprint"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed/invalid_lease"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerCredentialServiceFailsClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/missing_binding"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/missing_row"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/DB_error"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/revoked"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/bad_key"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/bad_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/stale_credential_lease"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/wrong_credential_worker"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/wrong_credential_session"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/wrong_credential_attempt"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/wrong_fingerprint"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/audience_mismatch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/issuer_unavailable"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/issuer_id_mismatch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/issuer_revision_mismatch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/issuer_digest_mismatch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/changed_command"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/changed_request_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/changed_nonce"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix/missing_issuer_row"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateCredentialFailureMatrix"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestSafetyGateReloadsCredentialAndIssuerPerUse"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestAuthenticatedCommandUsesExistingReceiptReplayAndConflict"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentInvalidProofRetrySuccessReplayAndDuplicateKey"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/create"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/read"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/consume"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/entropy-issue"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/entropy-enroll"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/bad-result"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/wrong-ticket"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/bad-schema"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/nil-codec"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries/cancelled"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentFailureBoundaries"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerEnrollmentRejectsInvalidServiceInputs"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests/old_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests/old_root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests/old_security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests/worker_claims_future_root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests/worker_claims_future_security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests/all_changed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncEqualAndStaleManifests"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/empty_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/padded_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/unicode_padded_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/empty_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/short_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/uppercase_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/nonhex_digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/zero_root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest/zero_security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncRejectsInvalidObservedManifest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/unavailable_source/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/unavailable_source/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/canceled_source_error/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/canceled_source_error/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/deadline_source_error/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/deadline_source_error/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/source_root_mismatch/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/source_root_mismatch/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/empty_source_root/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/empty_source_root/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/padded_source_root/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/padded_source_root/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/malformed_source_digest/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/malformed_source_digest/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/bundle_digest_mismatch/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/bundle_digest_mismatch/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/zero_source_root_epoch/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/zero_source_root_epoch/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/zero_source_security_epoch/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/zero_source_security_epoch/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/zero_source_time/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/zero_source_time/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/empty_source_key_ID/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/empty_source_key_ID/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/padded_source_key_ID/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/padded_source_key_ID/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/invalid_canonical_bundle/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/invalid_canonical_bundle/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/unsupported_bundle_schema/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/unsupported_bundle_schema/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/different_valid_signed_bundle/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/different_valid_signed_bundle/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/missing_signature/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/missing_signature/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/short_signature/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/short_signature/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/tampered_signature/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/tampered_signature/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/key_resolver_unavailable/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/key_resolver_unavailable/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/resolved_key_ID_mismatch/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/resolved_key_ID_mismatch/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/malformed_public_key/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/malformed_public_key/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/wrong_public_key/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/wrong_public_key/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/missing_key_validity/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/missing_key_validity/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/invalid_key_interval/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/invalid_key_interval/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/key_not_yet_valid/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/key_not_yet_valid/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/expired_key/equal"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures/expired_key/stale"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncFailsClosedForSourceAndBundleFailures"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/nil_service"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/nil_source"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/typed_nil_source"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/nil_keys"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/typed_nil_keys"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/nil_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/canceled_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext/expired_context"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncMissingDependenciesAndContext"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncCancellationDuringPull/source"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncCancellationDuringPull/key_resolver"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncCancellationDuringPull"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/governance/application",
+      "test": "TestWorkerPolicySyncCopiesSignatureBeforeResolvingKey"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyTransactorSelectsScopedFunctionOnlyAdapter"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptDigestInsertValidatesAndPersistsCanonicalText/reject-"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptDigestInsertValidatesAndPersistsCanonicalText/reject-not-a-digest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptDigestInsertValidatesAndPersistsCanonicalText"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptDigestLookupParsesStoredDigest/valid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptDigestLookupParsesStoredDigest/malformed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptDigestLookupParsesStoredDigest/no_rows"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptDigestLookupParsesStoredDigest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestInsertPolicyBundlePersistsExactCanonicalEnvelope"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestInsertPolicyBundleRejectsInvalidInputsBeforeExec/invalid_bundle"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestInsertPolicyBundleRejectsInvalidInputsBeforeExec/blank_signer"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestInsertPolicyBundleRejectsInvalidInputsBeforeExec/empty_signature"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestInsertPolicyBundleRejectsInvalidInputsBeforeExec"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestInsertPolicyBundleFailureRollsBack"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyCASUsesOnlyAppFunctionBoundDatabaseAPI"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestAppendEventCallsAtomicFunctionWithExactEnvelopeArguments"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestAppendEventFunctionFailureRollsBackTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestAppendEventCallbackFailureRollsBackOuterTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestAppendEventRejectsInvalidEnvelopeBeforeWrites"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptTerminalReadWriteAndTombstone/SUCCEEDED/expired=false"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptTerminalReadWriteAndTombstone/SUCCEEDED/expired=true"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptTerminalReadWriteAndTombstone/REJECTED/expired=false"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptTerminalReadWriteAndTombstone/REJECTED/expired=true"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommandReceiptTerminalReadWriteAndTombstone"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestMonitoringIntervalLosslessBoundaries"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestMonitoringRowAndJSONRoundtrip"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestMonitoringSnapshotPostgresValidation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutDeadlineStoreBoundsCancellationAndRows/query"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutDeadlineStoreBoundsCancellationAndRows/scan"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutDeadlineStoreBoundsCancellationAndRows/iterate"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutDeadlineStoreBoundsCancellationAndRows/overflow"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutDeadlineStoreBoundsCancellationAndRows/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutDeadlineStoreBoundsCancellationAndRows/cancel"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutDeadlineStoreBoundsCancellationAndRows"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutLockCompleteValidatedSnapshotAndFailedReadNotCached/#00"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutLockCompleteValidatedSnapshotAndFailedReadNotCached/scan"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutLockCompleteValidatedSnapshotAndFailedReadNotCached/invalid"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutLockCompleteValidatedSnapshotAndFailedReadNotCached"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/StartedAt"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/LastObservedAt"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/ObservationDeadline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/HoldSince"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/HoldDeadline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/HoldUsed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/HoldBudget"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/ExtensionUsed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/ExtensionCommandID"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/ExtensionNonce"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/Decision"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/DecisionAt"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/EvidenceDigest"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL/DecisionRevision"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASChecksEveryMonitoringFieldBeforeSQL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorGovernanceAdapter"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateCallsOnlyJSONCapabilityAndCachesClone"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/missing_target"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/last_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/scope_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/security_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/missing_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/wrong_state"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/foreign_target"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/frozen"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/unlocked"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/unvalidated"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/foreign_root"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/baseline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/candidate"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL/live_rollout"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateRejectsBeforeSQL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCreateFailureDoesNotCache"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASMirrorsGenericArgumentsAndSortedTargets"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/baseline"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/scope"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/state"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/last_activation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/root_ids"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/candidate"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/base_root_epoch"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/id"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/target"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/base_activation"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/security"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL/rollback_origin"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASEveryExpectedFieldIsCheckedBeforeSQL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASRejectsInvalidNextBeforeSQL"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutCASStaleAndErrorsRollBackEntireTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection/success"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection/callback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection/cancel"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection/commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection/panic"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection/rollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection/begin"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestRolloutTransactorLifecycleAndAdapterSelection"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateLeaseUsesOnlyParameterizedCapability"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateLeaseDeniesFalseAndPropagatesDatabaseFailure/denied"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateLeaseDeniesFalseAndPropagatesDatabaseFailure/database"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateLeaseDeniesFalseAndPropagatesDatabaseFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateLeasePreservesErrorCause"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionLifecycle/commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionLifecycle/denial_rolls_back"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionLifecycle/rollback_failure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionLifecycle/unknown_commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionLifecycle/known_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionLifecycle"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionRejectsInvalidInputsAndBeginFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateTransactionCancellationAndPanicRollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestSafetyGateCredentialUsesBorrowedAuthorityTransaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/40001/rollback=<nil>"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/40001/rollback=EOF"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/40001/rollback=tx_is_closed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/40P01/rollback=<nil>"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/40P01/rollback=EOF"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/40P01/rollback=tx_is_closed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/55P03/rollback=<nil>"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/55P03/rollback=EOF"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/55P03/rollback=tx_is_closed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/42501/rollback=<nil>"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/42501/rollback=EOF"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback/42501/rollback=tx_is_closed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCallbackSQLStateRetryRequiresSuccessfulRollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCancellationRollbackFailureDoesNotConfirmRollback/EOF"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCancellationRollbackFailureDoesNotConfirmRollback/tx_is_closed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCancellationRollbackFailureDoesNotConfirmRollback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestBeginSQLStateDoesNotConfirmRollbackOrRetry/40001"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestBeginSQLStateDoesNotConfirmRollbackOrRetry/40P01"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestBeginSQLStateDoesNotConfirmRollbackOrRetry"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/serialization_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/deadlock_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/connection_lost"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/cancel_during_commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/deadline_during_commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/unmatched_SQLSTATE"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/lock_unavailable_at_commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/ACL_at_commit"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/closed_transaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/error_text_not_SQLSTATE"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/explicit_unknown_serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/explicit_unknown_deadlock"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/typed_unknown_serialization"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/already_aborted_pgx_transaction"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety/wrapped_pgx_abort"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCommitFailureClassificationAndRetrySafety"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWithinTransactionCommitsOnlyOnNilCallback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWithinTransactionRollsBackAndPropagatesCallbackError"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWithinTransactionPropagatesRollbackFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWithinTransactionPropagatesUnknownCommitOutcome"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWithinTransactionRollsBackWhenContextCancelledAfterCallback"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWithinTransactionRejectsBeginError"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWorkerCredentialStoreOnlyParameterizedCapabilities"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWorkerCredentialStoreFailsClosedOnMalformedRows"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWorkerCredentialStoreNoInvalidIOAndPropagatesFailure"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestCurrentCredentialIssuerLockFailsClosed"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWorkerEnrollmentStoreUsesOnlyBoundCapabilities"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWorkerEnrollmentStoreFailsClosedOnUnsafeResults"
+    },
+    {
+      "package": "github.com/letwir/paddock/internal/storage/postgres",
+      "test": "TestWorkerEnrollmentStoreErrorMappingAndNoInvalidIO"
+    }
+  ],
+  "failed_tests": [],
+  "source_sha256": {
+    "internal/governance/application/bundle_registration.go": "fbef9b9a92ab177c5ced58a1237e2415092e90fb0433b91c09dacda869764301",
+    "internal/governance/application/bundle_registration_test.go": "93c51e7406bcd73f33331cbd6ca1328cce2f11bd182717cff41ccc95793ff248",
+    "internal/governance/application/capability_evidence.go": "ab917f286169095692ca52702250673480d955049d5903407ce86379c93cbb02",
+    "internal/governance/application/capability_evidence_test.go": "bbcca926b18b16f658ca42f8b21559fcd4772fb73f536c2fe34eb0c98a0f2f83",
+    "internal/governance/application/checkpoint.go": "0b7628ea445f3ccfb2cdca425b30bdfc4580116bca9462acd1dd7d6f9ec7ea85",
+    "internal/governance/application/checkpoint_test.go": "5439a8b26898e5dc3b53cf1668802e0cf0cf2a6a3652c988ad80a6cb517234e2",
+    "internal/governance/application/consumer_inbox.go": "0f11385b819e6da48e74cdb74f26ccdb707878a97c170492ad50751eb272d3f9",
+    "internal/governance/application/consumer_inbox_test.go": "7c9d79dfc975a84c0464b1022cbff535c9c4d11991ee8213fc7551dc4f718406",
+    "internal/governance/application/failure.go": "9b9bdcf7248c5a9136b40609f4c600844bebf09390ea7ba512d84789db77a70b",
+    "internal/governance/application/failure_test.go": "e222d46d308bff1b2d7568c7317c395525b0ef0b0d0b07191a2bdeb003a53638",
+    "internal/governance/application/monitoring_service.go": "d7bcb38eeb80d36b8cfd5108c658093e0896302700640b94886c84d176b921c7",
+    "internal/governance/application/monitoring_service_test.go": "572da8f92892a9f855018e82d429c4debe152abfb66a5071289b38d833cd712c",
+    "internal/governance/application/offline_gateway.go": "cb4d2ad757c9514d2be35e259c94e48c2f4c41dae1230c65c0313e7df47d2b4b",
+    "internal/governance/application/offline_gateway_test.go": "e7f0a3640153170a7daff7cd62f1df2e3bb174da9daaebb60c0cf1704b7abf9d",
+    "internal/governance/application/online_authorization_cache.go": "522ec3a8d36724ec322676460458f7b8d0ee60ec55b88bc7296bba72248fa243",
+    "internal/governance/application/online_authorization_cache_test.go": "1b25704ef323253e5546abcfa82706d2563ea196c22fa3b15886bd309bea5c54",
+    "internal/governance/application/outbox_dispatcher.go": "d806f8c1cf1b57c115ce47eea8ee49edef0d4f18d5fb5c78fc7c40ade739a5e7",
+    "internal/governance/application/outbox_dispatcher_test.go": "d6414d809e0e97948ab2d451aaf3b929dea1695b493981a637ee4a0e9d11c8d0",
+    "internal/governance/application/receipt_response.go": "0055a0e5bcdcd4f705f55c4e4cdbb25711cf078c60fbe0a3211818825388d8e8",
+    "internal/governance/application/receipt_response_test.go": "d4775ae9cf13f0a7db248ca1bf4abc582afb78dba702d06b235a04a4c80405be",
+    "internal/governance/application/retry.go": "9607b7ea63e37013ec6099476ac2578c22f6195a221312c353b3ad3894549321",
+    "internal/governance/application/retry_test.go": "375fe1ec3b4c12d3571c1f9eaf52a3f88adb66ff18ddb0e1f68f1dad48907ba1",
+    "internal/governance/application/rollout_deadline_reaper.go": "883992ae4ec6da7537a03babdd50da97e1d041fcbac23dde55d2220806eaef91",
+    "internal/governance/application/rollout_deadline_reaper_test.go": "bfc199b6a8cd9d2fb79d15cf962b6e96ed087e2deb68ad0c68092f2fdeae4a98",
+    "internal/governance/application/rollout_service.go": "abc519259a0f259d3d7c67404e6e89c273236c556647594f8f2e8355e9ad4816",
+    "internal/governance/application/rollout_service_test.go": "4c11646e1653398d3ff5317ca17a353bd1561c032744bfaf114dbb86913d6aa2",
+    "internal/governance/application/safety.go": "14d1c3414a524c4e38a9a510d34b345f9821a5210e2b4bba6e801d3014ced3dd",
+    "internal/governance/application/safety_gate.go": "76d3156e6e61a7d7f22e7c058174127199f3dca630cec73149f7afc5e81964c6",
+    "internal/governance/application/safety_gate_test.go": "59a3b52bb6f199a6f768e4a14b2dd12d07948c31d5c99fdbb7e9b6ab0bd9cc32",
+    "internal/governance/application/safety_test.go": "cc10d9846d37e2c9f79db43b8758abc2280767c41b6f7e7d25fdb4b36382ac1b",
+    "internal/governance/application/spawn_admission.go": "fcc5ec0378a8f2ae7dfecfe3181c000052f5584bfce91541788be8be525eb017",
+    "internal/governance/application/spawn_admission_test.go": "180fed2779d5340147aee25a43f63a15a8e1437e3c9ae2f4255566b204171b9e",
+    "internal/governance/application/worker_credential.go": "e2b286ebd65e84caef81e5cdb867b4b7b6ee0222a751fedd73fd80dc1e019aad",
+    "internal/governance/application/worker_credential_test.go": "3085ca4a80618d5f64fb21586c281c9f79bb88eb37e53e339623165c0e3b0548",
+    "internal/governance/application/worker_enrollment.go": "b06aae6ef0904f06e2944a825336609b39e01adcffc35c64c391166904749da0",
+    "internal/governance/application/worker_enrollment_test.go": "2550411a76a2802a1e289e5405a9af256bd8d00f9bdc5160cc209ff26ab7f137",
+    "internal/governance/application/worker_policy_sync.go": "60e1c6f396b03a6fa5476bd89c75d31d1f25e366eb8295c31cccad1022ecc516",
+    "internal/governance/application/worker_policy_sync_test.go": "ed4b8b71cbb6eb895df2a1a39355fd171df577e29aea007904bc30e4649cbfc7",
+    "internal/governance/port/capability_probe.go": "1cc2a60c2518f795cccf7fd867fd20d6385d403baa66236ddee9f840cdf24c8c",
+    "internal/governance/port/capability_probe_test.go": "2d89366f29f2e6ca9b738eae1e99facc495662309ca4e7d786bf442568493488",
+    "internal/governance/port/consumer_inbox.go": "d2ee90bd44d2617937dfa9b644f5073822e4e3b10cfec516fd1c78908a33a88d",
+    "internal/governance/port/outbox.go": "e82d50cba15cb119f8c685871f69e3625fddbb3337ff75de5eab4f029e6dc195",
+    "internal/governance/port/rollout_deadline.go": "e5c94560b4f62db7aaa4d22a26098032ca9c7c54598e757c64d62aef593d5e83",
+    "internal/governance/port/rollout_deadline_test.go": "f899eaf9d7a52819ccb750fa11630a264e49e7a868127875562d0422e53b0dfe",
+    "internal/governance/port/rollout_transaction.go": "93ba90831b89e0de9702f39df4190d44f090eead06e4c1f9e57064a970333ff5",
+    "internal/governance/port/rollout_transaction_test.go": "cf0e9acf4ebc9b8b8ee4f79205a5b45fbb563a78b8b85aa93bf187d2844f5d2e",
+    "internal/governance/port/safety_gate_transaction.go": "7404525acd8476b7726be75e46dea7dbeda5f5948029ab744caa896d72374c74",
+    "internal/governance/port/sandbox_probe.go": "e3d73efaada294a18e07a71af94f976d33cf906cde7126e8207a9f211be6c89a",
+    "internal/governance/port/sandbox_probe_test.go": "2555963b9fec8f8cdd50ae47be43dc07f6c2d3bac82019f8678656cbd078ab90",
+    "internal/governance/port/transaction.go": "5866971a8458797ee9a4c3b2b258bbdccd0db31c1af371f56350b051ddf8d2d9",
+    "internal/governance/port/transaction_test.go": "d8da648709b04313ac7ceb3c1156e690d571dcbe57aae05847bc1c97e39b6179",
+    "internal/governance/port/worker_credential.go": "07c02746924e7440b9e3572315bad27422afa109b0f3793787064b8b7b9091c7",
+    "internal/governance/port/worker_credential_test.go": "e8f236d979d8051abbc78a0e8457d1b426154eee433a39fbfb284ddfcec3daaf",
+    "internal/governance/port/worker_enrollment.go": "6e6d9a90dd72a052d3e2eceaffc65a4b4fe2fa4d0da6a0bba02def56d85a495e",
+    "internal/governance/port/worker_enrollment_test.go": "5dcfa9fc0d492318468655d324e2c15bddb30dd886649b5575381bbec4b1bbbd",
+    "internal/storage/postgres/budget_integration_test.go": "b13d969d3ca51c79d68d836c11073ecf278cb1545abf3a00277b16b331c8c9b1",
+    "internal/storage/postgres/budget_store.go": "dcaf9e708cd097f61af2a551ac58d15e6758d2381d7e2f89a686beba735b2e17",
+    "internal/storage/postgres/checkpoint_integration_test.go": "0bc506eb8dcea2fc43d3d5c5722fddb57f986ac60ecd2c47cf5c9af8212b45cc",
+    "internal/storage/postgres/checkpoint_store.go": "0ee439f6f00fa85e42f60aa1f06dbc21742e72ff533a7c0ac49e1ffe8327da16",
+    "internal/storage/postgres/commit_ack_loss_integration_test.go": "528d0e421c43e03abe6b0a03b2b538fc97e8c60dbda946ab60434a99a04aa55c",
+    "internal/storage/postgres/consumer_inbox_integration_test.go": "2a6e92a518ff47114e803cbfd3e4371d26fed6af80208edece4a21f623902e69",
+    "internal/storage/postgres/consumer_inbox_store.go": "c81592adb013caa98718225e3b61a907be6a64bc16e002129c49ae5838616c87",
+    "internal/storage/postgres/governance_event_test.go": "76994fcbca8c177db367f1b9d693d0301007a193e566245787d339623eba27b0",
+    "internal/storage/postgres/governance_tx.go": "5342f95808a08d4f5f8b49f7ab37abf22665b98e689ba3dc6b5c947b813d6f46",
+    "internal/storage/postgres/governance_tx_direct.go": "59a1cbdef4a1df5811089e66a02e1f4668ad5092fcae10b08b4c607b6ec52cbd",
+    "internal/storage/postgres/integration_test.go": "d2784c66a69ddfda6b7c056b7b30ed6767ff264659093cef1b320c82bc35ef89",
+    "internal/storage/postgres/offline_policy.go": "32b955d62a25e421c8e95a45c51387517fe62397d165a4c6336e38c541df5d14",
+    "internal/storage/postgres/offline_policy_integration_test.go": "7371eb14783d229f86ab01f7f4d7fd828cd14605acc65f249825544f74d3201b",
+    "internal/storage/postgres/outbox_dispatch_integration_test.go": "ebc7e1d5b8a7ba846a16f35784bfa8b412d713b25772de7e1e4c9d971f14d9ef",
+    "internal/storage/postgres/outbox_store.go": "2f469fda119230836af33d442bb0aab518b6dad6c37d7682d178ffb7aa765720",
+    "internal/storage/postgres/pull_integration_test.go": "2e966a030ef407f21ed4d13afe28d15eed8f026f0cd725bb0b57af522b685eee",
+    "internal/storage/postgres/pull_store.go": "6c060f315c0cc7da5e853f12dae15bfefe56d254b22080c1a8deb79270a525f0",
+    "internal/storage/postgres/receipt_retention_integration_test.go": "18f2c0ea7dfc26756e26e7dd33ca9ed26026a46e385e357becdbf0724c2d26da",
+    "internal/storage/postgres/rollout_application_integration_test.go": "14b5fcbd1a442cd8ae7feb81c310b64bf22c18bc54c88f7cd92e1fe92726ca0c",
+    "internal/storage/postgres/rollout_concurrency_integration_test.go": "a525d853ecfcaca7131d31ecff07b0506ed2461fd094fac8412d6aeca161ecce",
+    "internal/storage/postgres/rollout_deadline_integration_test.go": "61f9110e79210a5e2cfe0ca3e239891b6c2e1013be91e42f2d8b8e3ccc027515",
+    "internal/storage/postgres/rollout_deadline_store.go": "d1d838e7ab3238919535c5329b82d3303aea39350506b7e0c133dada43430b4f",
+    "internal/storage/postgres/rollout_deadline_store_test.go": "e05e731fbe68fcbeeb8ba1a5b6fa17679d551a01b43581f43a83306209f58cf8",
+    "internal/storage/postgres/rollout_governance_tx.go": "1e6a813b3c8e55adef012e384c53537a64b975196740635847a83953ad7840a9",
+    "internal/storage/postgres/rollout_governance_tx_test.go": "13c094fb94c0e6924af9dd63a97bcb367dfb6ab1caa34efa9e7f49ce2bf35e65",
+    "internal/storage/postgres/rollout_transactor.go": "28a603ed2c88df26c77e7fd9558c9cd768cbc395f5cac310fdb720d7e735a7d4",
+    "internal/storage/postgres/safety_gate_lease.go": "3ebc174aab569ac4981a93de5c3ba585bae60059aa92479b7e6629a4b31d5a85",
+    "internal/storage/postgres/safety_gate_lease_test.go": "07015bb601a9770446230d4853bb49ae454a4775a752ea8e45f23436ef2e18f7",
+    "internal/storage/postgres/safety_gate_transactor.go": "03c4163ac877887a542fc714164288eda96d5a018684ecf37c44bfa4cd3c1a31",
+    "internal/storage/postgres/safety_tx.go": "494fd1c66640db5445199f281c4ca06db6035876f6c54071ddb358f2beb4e3f3",
+    "internal/storage/postgres/spawn_integration_test.go": "ff7285dd21ccb4f8bcb52419088f2e4a85fb9b2607a9afb2ea12a5b587a6258b",
+    "internal/storage/postgres/spawn_store.go": "ea48f7432709f3c5201080beb224f994c524bd7da33ac7647789a511e759a087",
+    "internal/storage/postgres/transactor.go": "429a636e46bc81031473a7f01ba7e77512fe576cfe3b85fb268e33a99cdd6dd1",
+    "internal/storage/postgres/transactor_test.go": "37d59cd90462195132a85b2adec2c0feca7287e07b01675d28ab04a067e8c75b",
+    "internal/storage/postgres/work_order_integration_test.go": "7a46816a6d6bab9bdee1ee94130f27e85ccdcb7e655e96dc17316577267dc9e0",
+    "internal/storage/postgres/work_order_store.go": "cf824406b5cbd850bd10308b269a35917f72281b885e4780a03aedabc985f2a6",
+    "internal/storage/postgres/worker_credential_integration_test.go": "d3c2706e826ce1cd62fcbc593f506bfbc38b65fb381db8c00bc337e7b8ea6506",
+    "internal/storage/postgres/worker_credential_store.go": "4dc605899dc5425ba923f225603d0b96af0601a9daac616ab1ba0213c62afd11",
+    "internal/storage/postgres/worker_credential_store_test.go": "4cb0cf9e38749045bbbf42f90719ac5fc1daad71c14a4eb5a5022834d2994c05",
+    "internal/storage/postgres/worker_enrollment_integration_test.go": "d85f2b0e27054710fcfd296d2e342796d0383faee9065c8f58b3514a4b19bf0e",
+    "internal/storage/postgres/worker_enrollment_store.go": "e0610e96460402d31d817bdb2e4e6546144fa2f90953f22afe673aee80e2e419",
+    "internal/storage/postgres/worker_enrollment_store_test.go": "522024301170e1e0d8259cc9d6302542870a02aed3ae63900226a70bac90ddba"
+  },
+  "ci_attestation": false,
+  "raw_output_retained": false
+}

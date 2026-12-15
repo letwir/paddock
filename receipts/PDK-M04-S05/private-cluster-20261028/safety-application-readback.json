@@ -1,0 +1,66 @@
+{
+  "issue": "PDK-M04-S05",
+  "scope": "independent read-only post-Safety application check",
+  "operator_reported_safety_commit": true,
+  "operator_reported_safety_exit": 0,
+  "main_readonly_exit": 0,
+  "main_readonly_stderr_empty": true,
+  "observed_checks": {
+    "CLUSTER": 1,
+    "FUNCTIONS": 1,
+    "ROLES": 1,
+    "OWNERSHIP": 1,
+    "RECEIPT_ACL": 1,
+    "EMPTY": 1,
+    "QUIESCENT": 1
+  },
+  "all_checks_pass": true,
+  "sql_source_sha256": "899b2a3c43375fb712409a52cbe67cda4aafdbdb385c18eb5ce3dbb542848de1",
+  "sql_observer_predicates": {
+    "CLUSTER": "current_database()='paddock_test' AND current_setting('server_version_num')='180006' AND current_setting('listen_addresses')='' AND current_setting('data_directory')='/var/lib/postgresql/pdk-m04s05-20261028-01/data' AND (SELECT system_identifier::text FROM pg_control_system())=btrim(pg_read_file('/var/lib/postgresql/pdk-m04s05-20261028-01/config/system_identifier'),E'\r\n ')",
+    "FUNCTIONS": "(WITH expected(sig,h) AS (VALUES ('raw.safety_lock_scope(text)','820e53eb39b0ace41cd514f96cbede5bf4904706620f7ae73ec8b15964514ade'),('raw.safety_lock_rollout(text,text)','9db06aff2fc8dd531e61d8592344ee3db3fb89cf317e1d513611a40930b699bb'),('raw.safety_lock_scope_roots(text)','019a6d21b5b0a62bccb4843684eec38a32f8efcae25ef98421b6d53dff867387'),('raw.safety_cas_scope(text,bigint,text,text,text,bigint,text,text,text,bigint)','b5ad4443d7a21082a0822c358d29bb84aca723c274b42f3aeffcd59c9de55f56'),('raw.safety_cas_root(text,text,bigint,text,boolean,bigint,text,boolean)','834ba3d676da031e64a05182a42ae8f1e7fdc8fb3da9c5b403b1958e41415635'),('raw.safety_cas_security_epoch(bigint,bigint)','d6a1d6d79f81e55d543c283687f1fb26f992fe9ec6e2eef0cff383f755111f92'),('raw.safety_lookup_command_receipt(text)','7aff0902ec6202fb0d11b773edaf36b1d54d9635d81219ed1a491b300bba2604'),('raw.safety_insert_command_receipt(text,text,text,bytea)','f7aa517aef275987a97850bac8dcadd0b178caba6ec46b8f4b0290e1af6a7577')) SELECT count(*)=8 AND bool_and(r.rolname='paddock_migrator' AND p.prosecdef AND p.proconfig @> ARRAY['search_path=pg_catalog']::text[] AND has_function_privilege('paddock_app',p.oid,'EXECUTE') AND encode(sha256(convert_to(p.prosrc,'UTF8')),'hex')=e.h AND NOT EXISTS(SELECT FROM aclexplode(COALESCE(p.proacl,acldefault('f',p.proowner))) x WHERE x.privilege_type='EXECUTE' AND x.grantee NOT IN(p.proowner,(SELECT oid FROM pg_roles WHERE rolname='paddock_app')))) FROM expected e JOIN pg_proc p ON p.oid=to_regprocedure(e.sig) JOIN pg_roles r ON r.oid=p.proowner)",
+    "ROLES": "(SELECT count(*)=2 AND bool_and(rolcanlogin AND NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole AND NOT rolreplication AND NOT rolbypassrls) FROM pg_roles WHERE rolname IN ('paddock_app','paddock_migrator')) AND NOT EXISTS(SELECT FROM pg_auth_members WHERE roleid IN(SELECT oid FROM pg_roles WHERE rolname IN('paddock_app','paddock_migrator')) OR member IN(SELECT oid FROM pg_roles WHERE rolname IN('paddock_app','paddock_migrator')))",
+    "OWNERSHIP": "(SELECT count(*)=11 AND bool_and(r.rolname='paddock_migrator') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_roles r ON r.oid=c.relowner WHERE n.nspname='raw' AND c.relkind='r')",
+    "RECEIPT_ACL": "NOT has_table_privilege('paddock_app','raw.command_receipts','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') AND NOT has_any_column_privilege('paddock_app','raw.command_receipts','SELECT,INSERT,UPDATE,REFERENCES')",
+    "EMPTY": "NOT EXISTS(SELECT FROM raw.command_receipts) AND NOT EXISTS(SELECT FROM raw.domain_events) AND NOT EXISTS(SELECT FROM raw.event_outbox)",
+    "QUIESCENT": "NOT EXISTS(SELECT FROM pg_stat_activity WHERE datid=(SELECT oid FROM pg_database WHERE datname=current_database()) AND pid<>pg_backend_pid()) AND NOT EXISTS(SELECT FROM pg_prepared_xacts WHERE database=current_database())"
+  },
+  "observer_transaction": "BEGIN READ ONLY; one SELECT flag per predicate; COMMIT",
+  "function_source_bodies": [
+    {
+      "signature": "raw.safety_lock_scope(text)",
+      "body_sha256": "820e53eb39b0ace41cd514f96cbede5bf4904706620f7ae73ec8b15964514ade"
+    },
+    {
+      "signature": "raw.safety_lock_rollout(text,text)",
+      "body_sha256": "9db06aff2fc8dd531e61d8592344ee3db3fb89cf317e1d513611a40930b699bb"
+    },
+    {
+      "signature": "raw.safety_lock_scope_roots(text)",
+      "body_sha256": "019a6d21b5b0a62bccb4843684eec38a32f8efcae25ef98421b6d53dff867387"
+    },
+    {
+      "signature": "raw.safety_cas_scope(text,bigint,text,text,text,bigint,text,text,text,bigint)",
+      "body_sha256": "b5ad4443d7a21082a0822c358d29bb84aca723c274b42f3aeffcd59c9de55f56"
+    },
+    {
+      "signature": "raw.safety_cas_root(text,text,bigint,text,boolean,bigint,text,boolean)",
+      "body_sha256": "834ba3d676da031e64a05182a42ae8f1e7fdc8fb3da9c5b403b1958e41415635"
+    },
+    {
+      "signature": "raw.safety_cas_security_epoch(bigint,bigint)",
+      "body_sha256": "d6a1d6d79f81e55d543c283687f1fb26f992fe9ec6e2eef0cff383f755111f92"
+    },
+    {
+      "signature": "raw.safety_lookup_command_receipt(text)",
+      "body_sha256": "7aff0902ec6202fb0d11b773edaf36b1d54d9635d81219ed1a491b300bba2604"
+    },
+    {
+      "signature": "raw.safety_insert_command_receipt(text,text,text,bytea)",
+      "body_sha256": "f7aa517aef275987a97850bac8dcadd0b178caba6ec46b8f4b0290e1af6a7577"
+    }
+  ],
+  "cluster": "pdk-m04s05-20261028-01; Unix socket55485, noTCP",
+  "ci_attestation": false,
+  "retention_fixture_executed": false
+}

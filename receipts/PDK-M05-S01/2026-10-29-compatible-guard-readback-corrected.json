@@ -1,0 +1,21 @@
+{
+  "issue": "PDK-M05-S01",
+  "revision": "f2213106aadd4f2a0e9bfe83639d2a29b8633538",
+  "operator_reported_migration_exit": 0,
+  "operator_reported_commit": true,
+  "main_independent_readonly_exit": 0,
+  "checks": {
+    "CLUSTER": 1,
+    "CONSTRAINT": 1,
+    "FUNCTION": 1,
+    "EVENT_ACL": 1,
+    "OUTBOX_ACL": 1,
+    "EMPTY_AND_SAFETY_ABSENT": 1
+  },
+  "all_postchecks_pass": true,
+  "initial_readback_correction": "Previous aggregate check incorrectly used btrim without newline characters against newline-terminated stored system identifier; corrected only read-only observer, no DB mutation or migration retry",
+  "ci_attestation": false,
+  "fixture_executed": false,
+  "sql_sha256": "78c450ce408d0fb9e41c088a1406bb23442c056b8d2f78ed5d48f8979c21dc39",
+  "test_sha256": "88931a4265de17a9bfc31642d2cb6fe4e56169b812c62b28186a31aeba4d70f7"
+}

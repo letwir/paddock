@@ -1,0 +1,3 @@
+{"binary_sha256": "dc170de45747864f890ac41e0d85181df79d3b265e145d7669230152cdbb567d", "event": "ATTEMPT_CONSUMED", "task": "pdk-m04s05-20261028-01", "utc": "2026-10-30T13:21:52.617928+00:00"}
+{"event": "LIST_CHILD", "pid": 6890, "utc": "2026-10-30T13:21:52.626069+00:00"}
+{"event": "FIXTURE_CHILD", "pid": 6896, "utc": "2026-10-30T13:22:23.771225+00:00"}

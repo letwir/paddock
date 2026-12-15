@@ -1,0 +1,54 @@
+{
+  "issue": "PDK-M04-S05",
+  "revision": "f2213106aadd4f2a0e9bfe83639d2a29b8633538",
+  "worktree": "dirty; source and binary manifests linked below",
+  "verdict": "DONE for selected bounded local Receipt retention/idempotency acceptance",
+  "main_reconciliation": "Main mapped every selected acceptance clause to current-source unit assertions, pinned deployed SQL, one operator-run named DB fixture with exact RUN/PASS recognition and exit 0, independently observed pre/post catalog/empty-state/epoch snapshots, and complete distinct final reviewer no-findings. No unresolved selected-scope finding remains.",
+  "provenance": "Operator installed packages, provisioned private cluster/schema and executed the single explicitly approved fixture. Main independently built the Linux binary credential-free, inspected artifacts and executed read-only pre/postflight plus offline checks. Do not claim Main independently executed the credential-bearing fixture.",
+  "target": "Debian WSL private pdk-m04s05-20261028-01 PostgreSQL18.6, Unix socket only, paddock_test; not the original deployment",
+  "evidence_root": "receipts/PDK-M04-S05/private-cluster-20261028/",
+  "evidence": {
+    "fixture": "operator-retention-result.json",
+    "attempt": "operator-retention.attempt.jsonl",
+    "preflight": "retention-fresh-preflight.json",
+    "postflight": "retention-postflight.json",
+    "supplemental_postflight": "retention-supplemental-postflight.json",
+    "current_units": "current-source-unit-recheck.json",
+    "observer_definitions": "Exact read-only SQL embedded in respective pre/post records"
+  },
+  "actual_results": {
+    "credential_free_linux_binary_build_exit": 0,
+    "named_fixture_invocations": 1,
+    "named_list_pass": true,
+    "named_run_pass": true,
+    "fixture_exit": 0,
+    "preflight_exit": 0,
+    "postflight_exit": 0,
+    "pre_post_catalog_flags": 7,
+    "all_receipts_events_outbox_empty_after": true,
+    "security_epoch_before": 0,
+    "security_epoch_after": 0,
+    "scopes_before_after": [0,0],
+    "roots_before_after": [0,0],
+    "current_offline_go_unit_exit": 0,
+    "go_unit_pass_events_including_subtests": 838,
+    "go_unit_fail_events": 0,
+    "current_go_source_files_hashed": 97,
+    "final_focused_static_exit": 0
+  },
+  "review": {
+    "runner_source": "9208526e-4f5a-4e53-a97f-8cb31ca3a42e",
+    "final_acceptance": "6cdff50a-b625-413c-87e7-84866b747d66",
+    "type": "Normal independent source/evidence review, distinct from implementer",
+    "verdict": "No issues found; bounded local acceptance runtime gate satisfied"
+  },
+  "precision": [
+    "Exact expiry equality is established by pinned SQL >= predicate and arithmetic/unit boundary assertions, not a runtime operation scheduled at the exact deadline",
+    "Additional config/HBA/socket/port/session/no-recovery/NOINHERIT, OS no-listener and PID absence were postflight-only observations",
+    "PID absence is point-in-time metadata, not a process-tree attestation; normal reviewed runner supplies wait/reap evidence",
+    "Global sweep was exercised only on the new empty exclusive cluster with 1005 fixture rows; not on the original deployed database"
+  ],
+  "ci_attestation": false,
+  "preservation": "Private cluster, schema and prepared artifacts retained intact; no teardown or global environment URL changes",
+  "residuals": ["One isolated local run", "No production or distributed-load/fault-matrix assurance", "No host-admin-compromise or complete secret-zeroization guarantee", "Original deployment still uses its historical lookup unless separately migrated", "No automatic retry or wider cleanup performed"]
+}

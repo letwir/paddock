@@ -3,7 +3,7 @@
 > AUTO-GENERATED. **DO NOT EDIT**. Source: `Issues.md`.
 > Generator: `python3 scripts/lint_design.py --emit-summary`.
 > 中目標への集約は表示専用。**依存DAGは小目標IDでのみ成立**。
-> Issues.md SHA-256: `5581b6861ef8908e8b5457af4c6417beb1e441c244cc4e3d2b8a6c4f541f0273`
+> Issues.md SHA-256: `c7c99bc99464f4bab62b09121b5b698ab5a5965f870c2307fa0a41dcf5e1d0c2`
 
 **小目標: 89件 / 依存辺: 152本 / 中目標: 16領域。**
 
@@ -58,8 +58,8 @@
 | `PDK-M04-S02` | `[x]` | `PDK-M03-S05`, `PDK-M03-S02` |
 | `PDK-M04-S03` | `[~]` | `PDK-M04-S01`, `PDK-M04-S02` |
 | `PDK-M04-S04` | `[x]` | `PDK-M04-S01` |
-| `PDK-M04-S05` | `[~]` | `PDK-M04-S02`, `PDK-M04-S04` |
-| `PDK-M04-S06` | `[ ]` | `PDK-M04-S05`, `PDK-M03-S03` |
+| `PDK-M04-S05` | `[x]` | `PDK-M04-S02`, `PDK-M04-S04` |
+| `PDK-M04-S06` | `[x]` | `PDK-M04-S05`, `PDK-M03-S03` |
 | `PDK-M05-S01` | `[x]` | `PDK-M02-S01` |
 | `PDK-M05-S02` | `[x]` | `PDK-M05-S01` |
 | `PDK-M05-S03` | `[x]` | `PDK-M05-S02`, `PDK-M03-S01` |

@@ -1,7 +1,8 @@
 """Offline source-shape checks for the guarded event schema migration.
 
-These regular-expression checks inspect SQL text only. They do not parse SQL,
-connect to PostgreSQL, execute statements, or prove runtime behavior.
+These checks inspect SQL text and evaluate a narrowly source-bound guard model
+against catalog fixtures. They do not parse general SQL, connect to PostgreSQL,
+execute statements, or prove runtime behavior.
 """
 from pathlib import Path
 import re
@@ -85,25 +86,121 @@ class EventSchemaMigrationStaticTests(unittest.TestCase):
         branch = existing_column.group(0)
 
         # The name/key/validated checks do not establish what a CHECK means.
-        # The catalog expression is normalized inline in the NOT EXISTS guard;
-        # accept only the two exact PostgreSQL-rendered forms of the required
-        # nonempty predicate, and require that guard before the branch RAISE/RETURN.
+        # Compare canonical PG18 text-column output verbatim in NOT EXISTS.
+        # Normalizing quoted literal bytes would accept weaker nonempty-literal
+        # predicates. Require the exact comparison before the branch RAISE/RETURN.
         expression_guard = re.search(
             r"not\s+exists\s*\(\s*select\s+1\s+from\s+pg_catalog\.pg_constraint\s+c"
             r"(?:(?!\)\s*then).)*?"
-            r"pg_catalog\.regexp_replace\s*\(\s*"
-            r"pg_catalog\.lower\s*\(\s*pg_catalog\.pg_get_constraintdef\s*\(\s*c\.oid\s*\)\s*\)\s*,\s*"
-            r"'\[\[:space:\]\(\)\]'\s*,\s*''\s*,\s*'g'\s*\)\s+in\s*\(\s*"
-            r"\$expected_check\$check\(schema_version<>''::text\)\$expected_check\$\s*,\s*"
-            r"\$expected_check\$check\(schema_version<>''\)\$expected_check\$\s*\)",
+            r"pg_catalog\.pg_get_constraintdef\s*\(\s*c\.oid\s*\)\s*=\s*"
+            r"\$expected_check\$check \(\(schema_version <> ''::text\)\)\$expected_check\$",
             branch,
             flags=re.S,
         )
-        self.assertIsNotNone(expression_guard, "existing CHECK must match one exact normalized expression")
+        self.assertIsNotNone(expression_guard, "existing CHECK must match exact canonical catalog output")
         raise_position = branch.find("raise exception", expression_guard.end())
         return_position = branch.find("return;", expression_guard.end())
         self.assertGreaterEqual(raise_position, 0, "a missing matching CHECK must raise")
         self.assertGreater(return_position, raise_position, "the no-op RETURN must follow the fail-closed RAISE")
+
+    def existing_column_accepts(self, source=None, **changes):
+        """Evaluate only the exact source-bound predicate, not a general SQL parser.
+
+        Full matching binds the model to every AND/OR and catalog gate. The
+        raw expected rendering is read from source, never normalized in the test.
+        This models equality only, not PostgreSQL parsing or catalog execution.
+        """
+        sql = uncomment(self.migration_raw if source is None else source)
+        branch = re.search(
+            r"IF schema_version_attnum IS NOT NULL THEN\s*IF (.*?) THEN\s*RAISE EXCEPTION",
+            sql, re.S,
+        )
+        self.assertIsNotNone(branch)
+        predicate = re.fullmatch(
+            r"schema_version_type <> '(?P<type>[^']+)'::pg_catalog\.regtype OR NOT schema_version_not_null"
+            r"\s+OR NOT EXISTS \(\s*SELECT 1 FROM pg_catalog\.pg_constraint c"
+            r"\s+WHERE c\.conrelid = domain_events_oid"
+            r"\s+AND c\.conname = '(?P<name>[^']+)'"
+            r"\s+AND c\.contype = '(?P<kind>[^']+)' AND c\.convalidated"
+            r"\s+AND c\.conkey = ARRAY\[schema_version_attnum\]::smallint\[\]"
+            r"\s+AND pg_catalog\.pg_get_constraintdef\(c\.oid\) =\s*"
+            r"\$expected_check\$(?P<expected>[^$]*)\$expected_check\$\s*\)",
+            branch.group(1), re.S,
+        )
+        self.assertIsNotNone(predicate, "guard model requires the complete exact SQL predicate")
+        fixture = dict(
+            type='text', not_null=True, conrelid=10, conname=CONSTRAINT,
+            contype='c', convalidated=True, conkey=[6],
+            definition="CHECK ((schema_version <> ''::text))",
+        )
+        fixture.update(changes)
+        return (
+            fixture['type'] == predicate['type'] and fixture['not_null']
+            and fixture['conrelid'] == 10 and fixture['conname'] == predicate['name']
+            and fixture['contype'] == predicate['kind'] and fixture['convalidated']
+            and fixture['conkey'] == [6] and fixture['definition'] == predicate['expected']
+        )
+
+    def test_canonical_postgres_check_rendering_is_accepted(self):
+        self.assertTrue(self.existing_column_accepts(
+            definition="CHECK ((schema_version <> ''::text))",
+        ))
+
+    def test_altered_check_and_incompatible_catalog_states_are_rejected(self):
+        for definition in (
+            # Noncanonical layouts/castless spellings are not PG18 text-column output.
+            "CHECK ((schema_version <> ''))",
+            "CHECK ( ( schema_version\t<>\n''::text ) )",
+            "check ((schema_version <> ''::text))",
+            "CHECK ((schema_version = ''::text))",
+            "CHECK ((schema_version <> 'event/1'::text))",
+            "CHECK ((schema_version <> ''::text) OR true)",
+            "CHECK ((schema_version <> ''::text) AND false)",
+            "CHECK ((length(schema_version) > 0))",
+            "CHECK ((schema_version <> 'x y'::text))",
+            "CHECK ((schema_version <> '(x)'::text))",
+            "CHECK ((schema_version <> ' '::text))",
+            "CHECK ((schema_version <> '()'::text))",
+            "CHECK ((schema_version <> '( )'::text))",
+            "CHECK ((schema_version <> '\t'::text))",
+            "CHECK ((schema_version <> '\n'::text))",
+            "CHECK ((schema_version <> '\t\n( ) '::text))",
+            "CHECK (schema_version <> ' '::text)",
+            "CHECK ((schema_version <> (' '::text)))",
+        ):
+            with self.subTest(definition=definition):
+                self.assertFalse(self.existing_column_accepts(definition=definition))
+        for change in (
+            dict(type='character varying'), dict(not_null=False),
+            dict(conname='other_check'), dict(convalidated=False),
+            dict(contype='u'), dict(conrelid=11), dict(conkey=[]),
+            dict(conkey=[7]), dict(conkey=[6, 7]),
+        ):
+            with self.subTest(change=change):
+                self.assertFalse(self.existing_column_accepts(**change))
+
+    def test_old_normalizer_and_asymmetric_allowlist_mutants_are_rejected(self):
+        canonical_guard = (
+            "pg_catalog.pg_get_constraintdef(c.oid) =\n"
+            "                      $expected_check$CHECK ((schema_version <> ''::text))$expected_check$"
+        )
+        # Both historical SQL variants must be rejected by the full source-bound
+        # predicate check, rather than silently modeled as safe raw equality.
+        for expected in ("checkschema_version<>''::text", "check(schema_version<>''::text)"):
+            unsafe_guard = (
+                "pg_catalog.regexp_replace(\n"
+                "                      pg_catalog.lower(pg_catalog.pg_get_constraintdef(c.oid)),\n"
+                "                      '[[:space:]()]', '', 'g'\n"
+                "                  ) IN (\n"
+                f"                      $expected_check${expected}$expected_check$\n"
+                "                  )"
+            )
+            old_source = self.migration_raw.replace(canonical_guard, unsafe_guard)
+            self.assertFalse(old_source == self.migration_raw, "mutation must change source")
+            with self.subTest(expected=expected), self.assertRaisesRegex(
+                AssertionError, "guard model requires the complete exact SQL predicate",
+            ):
+                self.existing_column_accepts(source=old_source)
 
     def test_current_domain_events_shape_is_checked(self):
         sql = self.migration

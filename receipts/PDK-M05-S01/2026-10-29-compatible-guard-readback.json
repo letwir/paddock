@@ -1,0 +1,22 @@
+{
+  "issue": "PDK-M05-S01",
+  "revision": "f2213106aadd4f2a0e9bfe83639d2a29b8633538",
+  "scope": "compatible constraint guard repair; dedicated private PG18.6 cluster",
+  "operator_reported_migration_exit": 0,
+  "operator_reported_migration_commit": true,
+  "main_independent_readonly_postcheck_exit": 0,
+  "main_independent_readonly_postcheck_pass": false,
+  "effects": "read-only transaction; no migration/fixture performed by agent",
+  "checked": [
+    "private cluster version/path/control identity and Unix-only transport",
+    "exact named validated text NOT NULL CHECK and conkey",
+    "migrator-owned SECDEF fixed-path app-only append capability",
+    "Event app SELECT-only including write column ACLs",
+    "no app/PUBLIC Outbox table or column access",
+    "Event and Outbox zero rows",
+    "Safety API absent"
+  ],
+  "ci_attestation": false,
+  "sql_sha256": "78c450ce408d0fb9e41c088a1406bb23442c056b8d2f78ed5d48f8979c21dc39",
+  "test_sha256": "88931a4265de17a9bfc31642d2cb6fe4e56169b812c62b28186a31aeba4d70f7"
+}

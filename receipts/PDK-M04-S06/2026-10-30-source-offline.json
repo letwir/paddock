@@ -1,0 +1,30 @@
+{
+  "issue": "PDK-M04-S06",
+  "revision": "f2213106aadd4f2a0e9bfe83639d2a29b8633538",
+  "worktree": "dirty",
+  "state": "IMPLEMENTED; live-fault acceptance pending",
+  "source_sha256": {
+    "internal/storage/postgres/commit_unknown_transport_test.go": "a54fd745d4bb39b7b5812ecddfd4b83927eed1b08749cb1974b756b2738a379b",
+    "internal/storage/postgres/commit_unknown_integration_test.go": "7145275dfe54241400a22c6bf94bde3df0362688b994efe45ee161bbe58d5792",
+    "tests/test_m04_s06_commit_unknown.py": "e6fb1163918109a02b0617791c885a640d2d2aaa6710ff04c0d0c981946dc17b"
+  },
+  "parent_checks": [
+    {"command": "python -B -m unittest tests.test_m04_s06_commit_unknown", "exit": 0},
+    {"command": "go test -json ./internal/storage/postgres -run '^TestCommitUnknownTransport' -count=1", "exit": 0, "pass_test_events": 6, "skip_test_events": 0, "scope": "fake I/O and in-memory actual-pgx driver seam only"},
+    {"command": "go test -tags=integration,paddock_test,commit_unknown ./internal/storage/postgres -run '^$' -count=1", "exit": 0, "scope": "compile only, no bodies"}
+  ],
+  "test_environment": "Fresh credential-free OS/toolchain allowlist; offline local modules/toolchain; synthetic marker set only for in-memory seam",
+  "review": {
+    "reviewer": "84583b37-6de6-42dc-83bc-8284089f4159",
+    "verdict": "No issues found; source/offline readiness only",
+    "scope": "Normal distinct independent source review, no execution by reviewer"
+  },
+  "worker_initial_check_incident": {
+    "description": "An extra synthetic driver check initially used offline.invalid and failed before its fake dial; default pgx lookup/default password-file behavior could have attempted DNS or .pgpass access",
+    "observed_limits": "Actual external DNS/file access unobserved, no DB connection observed, no values/raw errors printed",
+    "correction": "Absolute synthetic Unix host, explicit fake dial, denied resolver, null passfile and controlled environment; zero resolver calls and no real I/O asserted by passing corrected test",
+    "unsafe_attempt_repeated": false
+  },
+  "runtime_scope_pending": "One named TestCommitUnknownUnixSocketIntegration with before-forward and response-loss cases on dedicated private cluster; real fixture-owned connection closures, Stop/Release and expected monotonic Security Epoch +4, exact cleanup/readback require separate explicit approval",
+  "limitations": ["No live fault or DB fixture run", "Unavailable observer control uses a closed session, not a real DB outage", "Historical S02 synthetic-after-success fixture not reused or revalidated", "No CI attestation", "Product code and dependencies unchanged"]
+}

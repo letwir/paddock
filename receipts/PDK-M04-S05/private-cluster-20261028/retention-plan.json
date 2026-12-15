@@ -1,0 +1,149 @@
+{
+  "schema": "paddock.operator-retention-plan/1",
+  "issue": "PDK-M04-S05",
+  "task": "pdk-m04s05-20261028-01",
+  "status": "PREPARED_ONLY_REVIEW_AND_EXPLICIT_EXECUTION_APPROVAL_REQUIRED",
+  "document_role": "Reference plan for the selected one-run operator fixture; not authorization, an execution receipt, a new credential protocol, or an Issue state transition.",
+  "preparation_scope": {
+    "new_files_only": [
+      "receipts/PDK-M04-S05/private-cluster-20261028/operator-retention-test.py",
+      "receipts/PDK-M04-S05/private-cluster-20261028/retention-plan.json"
+    ],
+    "not_performed": ["DB or psql connection", "Linux binary or fixture execution", "WSL/root/system/process management", "credential input or provisioning", "DDL/ACL changes", "build/install", "existing URL/environment changes", "VCS writes"],
+    "ownership": "Sole worker owns only these two new files. Parent owns crossbuild, independent review, approval, peer snapshots, evidence reconciliation and final documents. Operator alone performs separately approved runtime actions."
+  },
+  "target": {
+    "os_operator": "letwir, non-root; already refreshed supplementary membership in pdk-m04s05-20261028-01",
+    "platform": "Debian WSL Linux x86_64; native Python3 standard library",
+    "database": "paddock_test",
+    "roles": ["paddock_migrator", "paddock_app"],
+    "cluster_root": "/var/lib/postgresql/pdk-m04s05-20261028-01",
+    "socket": "/var/lib/postgresql/pdk-m04s05-20261028-01/socket",
+    "port": 55485,
+    "server_version_num": "180006",
+    "transport": "Unix socket only; empty listen_addresses; no TCP listener",
+    "initial_epoch": "Observe actual security_generation, Scope and Root epochs in the fresh independent preflight; initialization suggests security_epoch=0 but that is not an observation. Retain the actual baseline and compare exactly after the fixture. Unexpected state goes to parent reconciliation, not initialization/reset."
+  },
+  "existing_evidence": {
+    "receipt": "receipts/PDK-M04-S05/private-cluster-20261028/safety-application-readback.json",
+    "reported_observation": "Parent independently observed CLUSTER, FUNCTIONS, ROLES, OWNERSHIP, RECEIPT_ACL, EMPTY and QUIESCENT all 1, exit 0, empty stderr after operator Safety application.",
+    "limitation": "Historical readback is not a fresh runtime preflight, and setup success is not retention acceptance. No retention fixture has run."
+  },
+  "binary_identity": {
+    "repo_relative_path": "receipts/PDK-M04-S05/private-cluster-20261028/receipt-retention.test-linux",
+    "sha256": "dc170de45747864f890ac41e0d85181df79d3b265e145d7669230152cdbb567d",
+    "parent_observed_metadata": {
+      "go_version": "go1.27.0",
+      "path": "github.com/letwir/paddock/internal/storage/postgres.test",
+      "tags": "integration,paddock_test,receipt_retention",
+      "CGO_ENABLED": "0",
+      "GOARCH": "amd64",
+      "GOOS": "linux"
+    },
+    "metadata_evidence": "Parent reports credential-free go version -m exit 0 without executing the Linux binary. Worker also reads the existing binary metadata offline. Neither observation is a named-test list or fixture run.",
+    "runtime_gate": "Required nonsecret --expected-binary-sha256 must equal the pinned digest. Runner hashes an opened regular-file descriptor, checks Linux amd64 ELF64 and embedded inline Go buildinfo, exact package/version/tags/CGO, and executes that same descriptor via /proc/self/fd. It repeats hashes/metadata and source pins before hidden input. No Go/readelf/build tool is launched by the runner.",
+    "version_scope": "go1.27.0 is the observed version of this exact immutable binary, not a general Go compatibility requirement. Metadata parser deliberately accepts only this selected ELF/Go inline layout; a replacement binary/version/layout needs parent review and a new approved identity, never fallback.",
+    "source_provenance_limit": "SHA and build metadata establish artifact identity, not a proof that source generated binary. Parent independently reconciles its credential-free build command, source snapshot and binary hash. Source/binary/task paths stay immutable and exclusive throughout the future run.",
+    "preservation": "Binary is never built, overwritten, chmodded or deleted by runner."
+  },
+  "source_sha256": {
+    "sql/init.sql": "2f324bbde2481954a443040f006dd2e200201e84df34360a569c96597108b461",
+    "sql/governance_roles.sql": "301dfdcdff90c0e09bead31891ff59dae222fe0fe6cab9452aee8ceb1c269742",
+    "sql/governance_domain_events_schema.sql": "78c450ce408d0fb9e41c088a1406bb23442c056b8d2f78ed5d48f8979c21dc39",
+    "sql/governance_safety_api.sql": "899b2a3c43375fb712409a52cbe67cda4aafdbdb385c18eb5ce3dbb542848de1",
+    "scripts/init_test_db.sh": "68098119402bf56ef48aebb252f0c2692e78d5fc7bf6caa5405afa6aed442234",
+    "internal/storage/postgres/receipt_retention_integration_test.go": "18f2c0ea7dfc26756e26e7dd33ca9ed26026a46e385e357becdbf0724c2d26da"
+  },
+  "parent_preflight": {
+    "approval": "Before any operator invocation obtain fresh explicit exact-target fixture+CRED+1005-row fixture mutation/global sweep/exact-prefix cleanup approval. Flags and typed confirmation record an operator assertion, not authorization. Preparation grants none.",
+    "independent_review": "Parent executes compile()/JSON/synthetic checks, inspects final two-file diff/hashes and requires independent security/Verifier review. Runtime is not ready until findings and approval gates are resolved.",
+    "exclusive_use": "No other application, coordinator, fixture, maintainer or writer may use the private cluster or replace source/binary/runner/plan/task-directory files between preflight and postflight. Global sweep is not prefix-scoped, so all command_receipts must be empty, including not-due/tombstoned/unrelated rows. Refuse any existing attempt/result path; never remove one to retry.",
+    "identity": "Fresh parent-owned read-only postgres peer session checks current_database=paddock_test, current/session postgres, server_version_num=180006, exact data/config/HBA/socket paths, port55485, task socket group/mode, empty listen_addresses, no recovery, no TCP or postmaster-owned TCP listener. Observe pg_control_system().system_identifier and compare with the original root-owned config/system_identifier and postflight; record actual identifier, not an invented constant.",
+    "catalog": "Repeat the seven existing observer predicates from safety-application-readback.json unchanged, including exact eight Safety source-body hashes, migrator-owned fixed-search-path SECDEF app-only functions, restricted direct app Receipt ACL, 11 migrator-owned raw tables, isolated role capabilities/memberships and no prepared transactions/other sessions. Also check selected roles retain NOINHERIT. Never read password/verifier fields.",
+    "baseline": "Record global Receipt/Event/Outbox counts, fixture-family count, actual ordered epoch snapshot below and the seven observer booleans, exit code, UTC and source revision/hashes. All four counts must be zero. Close the peer session before runner starts; maintain exclusive operator custody until postflight.",
+    "local_runtime": "Confirm /usr/bin/python3 supports the standard modules and Linux fd execution, /proc is available, /nonexistent is absent, source paths resolve to the same repository, task output directory is writable by letwir and not concurrently replaceable, and letwir supplementary groups are already refreshed. Runner never elevates, changes groups/modes, installs packages or fixes prerequisites.",
+    "credential_handling": "Unrecorded local TTY only: no transcript/tee/script/xtrace/debugger/environment capture. Operator already holds distinct existing passwords (each <=1024 Unicode code points). No passwords, DSNs or credential-bearing env values are given to agents or included in command lines."
+  },
+  "parent_owned_readbacks": {
+    "execution": "Separate parent/operator-owned existing psql direct sessions; not subprocesses of this runner. Narrow local postgres OS peer is preferred. If a direct role check is needed, psql -W takes hidden terminal input itself, never a URL/password argv, stored environment, custom relay or password file. No Go installation, custom SQL credential relay or provisioning.",
+    "peer_command_template_nonsecret": "runuser -u postgres -- env -i PATH=/usr/lib/postgresql/18/bin:/usr/bin:/bin HOME=/nonexistent PSQL_HISTORY=/dev/null LC_ALL=C /usr/lib/postgresql/18/bin/psql -X -w -q -A -t -v ON_ERROR_STOP=1 -h /var/lib/postgresql/pdk-m04s05-20261028-01/socket -p 55485 -U postgres -d paddock_test",
+    "template_boundary": "Template describes separately approved parent/operator peer inspection only; runner never invokes runuser/psql/root. SQL goes to that existing psql session, not through a credential-bearing URL. PSQL_HISTORY=/dev/null suppresses history; it is not PGPASSFILE/passfile.",
+    "snapshot_sql": [
+      "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;",
+      "SELECT json_build_object('receipts',(SELECT count(*) FROM raw.command_receipts),'fixture_family',(SELECT count(*) FROM raw.command_receipts WHERE left(command_id,11)='m04_s05_it_'),'events',(SELECT count(*) FROM raw.domain_events),'outbox',(SELECT count(*) FROM raw.event_outbox));",
+      "SELECT json_build_object('security',COALESCE((SELECT json_agg(json_build_array(singleton_id,security_epoch) ORDER BY singleton_id) FROM raw.security_generation),'[]'::json),'scopes',COALESCE((SELECT json_agg(json_build_array(scope_id,activation_epoch) ORDER BY scope_id) FROM raw.policy_scopes),'[]'::json),'roots',COALESCE((SELECT json_agg(json_build_array(root_id,authorization_epoch) ORDER BY root_id) FROM raw.roots),'[]'::json));",
+      "COMMIT;"
+    ],
+    "additional_observer": "Repeat the existing seven boolean predicates within a read-only snapshot, plus role NOINHERIT, cluster settings/control-ID and OS no-TCP checks. Do not query Receipt response_bytes, Event payload, role verifiers or arbitrary raw diagnostics into receipts.",
+    "postflight": "After the fixture process is independently confirmed reaped and both pools closed, repeat fresh same-target peer checks and exact snapshot SQL. Require ALL command_receipts=0 (stronger than prefix-only), entire m04_s05_it_ family=0, Event=0 and Outbox=0, epoch arrays identical to observed preflight, same cluster/control ID/version/noTCP, unchanged roles/memberships/ownership/ACL/source bodies and quiescence. A runner PASS alone does not establish these facts.",
+    "failure": "Any mismatch, missing snapshot, nonzero exit, stderr requiring review, unreaped PID or unconfirmed identity blocks acceptance. Preserve cluster and rows for separately approved read-only reconciliation. No broader DELETE, automatic cleanup, retry, reset or teardown."
+  },
+  "future_operator_invocation": {
+    "not_to_run_during_preparation": true,
+    "nonsecret_command_template": "env -i PATH=/usr/bin:/bin HOME=/nonexistent LC_ALL=C /usr/bin/python3 -I -B ABSOLUTE_REPO/receipts/PDK-M04-S05/private-cluster-20261028/operator-retention-test.py --repo ABSOLUTE_REPO --expected-binary-sha256 dc170de45747864f890ac41e0d85181df79d3b265e145d7669230152cdbb567d --approved-fixture-cred-cleanup --parent-preflight-confirmed",
+    "confirmation": "Runner requires TTYs and type pdk-m04s05-20261028-01:fixture after the credential-free named list succeeds. It does not self-launch, refresh groups, acquire approval or perform a peer preflight.",
+    "sequence": [
+      "Validate selected Linux amd64 letwir identity/group, TTY, absent /nonexistent default home, repo location, six exact source pins, required expected binary SHA and offline metadata.",
+      "Create exclusive nonsecret 0600 operator-retention.attempt.jsonl in the same repository task directory; fsync directory and records. Creation consumes the attempt even if later steps fail. Disable core dumps for runner/child and install no-forwarding stop handlers.",
+      "Invoke only the opened pinned binary with -test.list=^TestReceiptRetentionAppOnlyIntegration$ using the explicit credential-free environment. Require exit0 and exactly the named test plus newline. No credentials, opt-in or test bodies in this invocation. Record child PID without output.",
+      "Obtain nonsecret operator confirmation, repeat source/binary hashes and metadata, then standard getpass hidden existing migrator/app input. Fail closed on GetPassWarning/empty/oversized/equal input. This is interactive fixture input, not password provisioning or psql \\password.",
+      "Compose correctly percent-quoted Unix-socket PostgreSQL URLs only in bounded private references. Launch exactly one named fixture, injecting PADDOCK_DB_URL, PADDOCK_APP_DB_URL and PADDOCK_RECEIPT_RETENTION_INTEGRATION=1 into only that child's transient environment. Clear runner references immediately after launch or failure.",
+      "Privately recognize exact RUN/named PASS/final PASS lines, reject SKIP/empty/no-test/extra/overflow output, require exit0, write only nonsecret status/booleans/PID/hashes. Parent then performs independent postflight and reconciles review/evidence."
+    ],
+    "fixture_arguments": ["-test.run=^TestReceiptRetentionAppOnlyIntegration$", "-test.v=true", "-test.count=1", "-test.parallel=1", "-test.timeout=120s"],
+    "child_environment": {
+      "fixed_allowlist": {"HOME": "/nonexistent", "PATH": "/nonexistent", "LANG": "C", "LC_ALL": "C", "TZ": "UTC"},
+      "fixture_only_additions": ["PADDOCK_DB_URL", "PADDOCK_APP_DB_URL", "PADDOCK_RECEIPT_RETENTION_INTEGRATION=1"],
+      "not_inherited": "No ambient PG*, PADDOCK*, GO*, loader/tracing variables or build-tool paths. No password in argv, parent os.environ, files, logs or receipts. No explicit passfile=/dev/null; absent HOME=/nonexistent avoids the default .pgpass/.pg_service.conf and related /dev/null permission warnings.",
+      "dsn_fields": "postgresql://ROLE:PERCENT_QUOTED_PASSWORD@/paddock_test?host=PERCENT_QUOTED_SOCKET&port=55485&sslmode=disable&connect_timeout=5&application_name=pdk-m04s05-20261028-01"
+    }
+  },
+  "effects_of_the_single_fixture": {
+    "existing_test_only": "No schema installation or DDL/ACL change. Migrator and app connect directly as their own session identities. App uses existing fixed-path Safety Receipt API; no direct app table privileges are granted.",
+    "rows": "Creates exactly 1005 terminal receipts: before, negative, requested, and 1002 old backlog rows, all under one generated m04_s05_it_<UnixNano>_ prefix. Migrator adjusts only fixture completed_at values/inserts backlog; app lookups deliberately run GLOBAL bounded expiry sweeps and test permanent identity/tombstones.",
+    "assertions": "Checks half-open 365-day boundary, DB wall clock in a transaction, stable negative tombstones/digest/status, command-ID non-reuse, requested-first maintenance and requested+999 oldest=1000 write bound.",
+    "cleanup": "Existing Go fixture rejects generated-prefix collisions before mutation and registers t.Cleanup to DELETE only left(command_id,char_length(prefix))=prefix and read back zero. Cleanup is attempted on ordinary assertion failure too, not guaranteed on timeout/panic/host loss. This test-only exact-prefix deletion does not change permanent production retention. Runner executes no SQL or secondary cleanup.",
+    "unchanged": "Event/Outbox, Scope/Root/Security epochs, roles/ACLs, SQL definitions and every pre-existing host URL are outside this fixture's intended mutations and independently compared after it."
+  },
+  "output_and_lifecycle": {
+    "private_capture": "Merged child stdout/stderr is read in 4096-byte chunks; unfinished line <=1024 bytes and accepted total <=65536 bytes. Only exact named-list or RUN/PASS/PASS grammar is recognized. Any unknown diagnostic is discarded and invalidates acceptance. Raw output is never rendered, saved, hashed or included in exception messages/receipts.",
+    "runtime_output_paths_only": [
+      "receipts/PDK-M04-S05/private-cluster-20261028/operator-retention.attempt.jsonl",
+      "receipts/PDK-M04-S05/private-cluster-20261028/operator-retention-result.json"
+    ],
+    "not_created_in_preparation": "These two runtime paths are descriptive future outputs, not additional source deliverables. Both are exclusive/no-overwrite; marker is never deleted or reset. Result includes only known constants, UTC, status, booleans, exit code and PID, not arbitrary output or secrets.",
+    "success_status": "FIXTURE_PASS_PENDING_PARENT_READBACK and exit0 mean only the named fixture exited0 with exact RUN/PASS evidence. Parent postflight/review remains NOT_PERFORMED_BY_RUNNER; this is not DONE or CI attestation.",
+    "watchdogs": "List watchdog10s; fixture Go timeout120s; outer observation watchdog135s allows normal cleanup. Go's own timeout can abort normal cleanup. Runner never uses kill/terminate/subprocess.run timeout, automatically retries, or converts a late completion into success.",
+    "uncertain": "Watchdog/stop or selector setup/registration/observation/cleanup failure latches UNCERTAIN before attempting status persistence. Selector setup and close are protected; cleanup failure cannot restore PASS. A selector-independent emergency loop privately drains via nonblocking reads, polls and falls back to zero-timeout wait after poll failure, containing recovery/reporting exceptions until positive reaping. It never re-enters selector setup, signals the child or closes its pipe before poll/wait proves reaping. If nonblocking setup/read or both reaping observations remain unavailable, it keeps custody indefinitely rather than exiting or inferring success. Operator/parent must reconcile the known PID and database. SIGINT/SIGTERM are not forwarded; SIGKILL/host/interpreter death cannot be handled.",
+    "failure": "A failed list/prompt/launch/body/output gate consumes the attempt. Persist fixed-message FAILED or UNCERTAIN when possible. No new attempt, wider deletion, binary deletion, cluster stop/drop, role/password change, or automatic recovery. A crash can leave incomplete/missing status; absence of PASS is not evidence of no effects."
+  },
+  "offline_correction_checks": {
+    "cycle": 1,
+    "finding": "Reviewer779c063d P1: selector setup escaped monitor protection and exception recovery re-entered the same failed selector, risking loss of a live child pipe.",
+    "correction": "Protected selector construction/configuration/cleanup, terminal uncertainty latch, selector-independent emergency drain/poll/wait and unconditional main-exception reaping even when reporting fails. No target relaunch or new transport/credential machinery.",
+    "worker_observed": "Python compile(), JSON parsing, all six source pins and existing binary SHA/metadata passed. An inline standard-library unittest suite AST-extracted only monitor/emergency_reap into in-memory fake OS/selector/clock/child/pipe globals; 16 tests passed. Separate normal-path fake checks cover exact PASS and malformed output; no files or real processes are used.",
+    "regression_cases": [
+      "Persistent selector construction, register, select and unregister failures",
+      "Selector close failure after normal reaping; simultaneous select/close failures",
+      "Persistent fileno, nonblocking setup and read failures",
+      "Persistent poll failure with zero-timeout wait failures until fake reaping becomes available",
+      "Combined selector/poll/wait/reporting failure and interrupted emergency sleep",
+      "Pipe-close failure only after positive reaping",
+      "Watchdog and stop cannot become a late PASS",
+      "AST confirms main exception recovery invokes emergency_reap in finally, never monitor",
+      "Normal exact named RUN/PASS grammar versus malformed output with fake pipes"
+    ],
+    "evidence_limit": "These are worker-observed synthetic checks, not independent review or Linux process evidence. Fakes assert no pipe closure before positive reaping and no second selector construction. They do not execute a permanently unobservable child forever or prove survival of process/host death. Parent independently reruns checks and obtains rereview on final hashes."
+  },
+  "limitations_and_residual_risks": [
+    "No fixture, DB, credentials, WSL or runtime process lifecycle was executed by this worker. Compile/synthetic checks do not validate Linux fd execution, TTY behavior, PostgreSQL/pgx URL handling or watchdog/reaping on the actual host.",
+    "Python immutable strings and getpass internal buffers cannot guarantee zeroization or a strict bound while the operator is typing. Selected password inputs are limited to 1024 code points after standard getpass returns; references and environment copies are dropped promptly. Core dumps are disabled, but swap/root/same-user debugger/proc-environment access remain trusted-host limitations.",
+    "The fixture child necessarily contains plaintext credential URLs in its transient environment. Authorized letwir/postgres/root and the local kernel are trusted; no secrecy against host administration is claimed. Unrecorded terminal handling is an operator control.",
+    "Global sweep safety depends on fresh parent-owned cluster identity, all-Receipt-empty evidence and exclusive custody; CLI attestations are not mechanical database gates. Runner intentionally does not introduce a custom SQL relay or verifier protocol.",
+    "The exact pinned binary's specialized ELF/Go metadata reader is fail-closed, not a general binary parser or build attestation. It is checked offline against this actual binary and parent go version -m evidence. Unrecognized layout stops rather than relaxing identity checks.",
+    "Open-fd execution reduces path replacement races, but concurrent mutation of underlying binary/source or the trusted task directory is not a sandbox. Parent ensures immutability. Directory fsync may be unsupported on the actual mount; fail and preserve the consumed marker rather than bypassing it.",
+    "There is an unavoidable small launch-to-durable-PID-record crash window. Subsequent failures retain/print a known PID when available; missing PID/status requires independent process/DB reconciliation, never retry.",
+    "No CI attestation or independent reviewer result is claimed by this preparation. Parent must obtain required independent review, execute its own checks and retain actual observations before seeking exact runtime approval."
+  ],
+  "next_action": "Parent independently validate/review these exact two files and their hashes with the unchanged pinned binary/source, resolve findings, then seek explicit one-run fixture+CRED+exact-prefix cleanup approval. Do not execute the operator command as part of preparation."
+}

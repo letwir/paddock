@@ -1,0 +1,34 @@
+{
+  "nature": "Sanitized transcription of Main's already executed read-only observer tool call; not a new execution or authorization",
+  "invocation": {
+    "host": "pwsh.exe -NoProfile -NonInteractive -EncodedCommand <source-only UTF-16LE encoding>",
+    "child_argv": ["wsl.exe", "--distribution", "Debian", "--user", "postgres", "--exec", "/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "HOME=/nonexistent", "/usr/lib/postgresql/18/bin/psql", "-X", "-w", "-q", "-At", "-v", "ON_ERROR_STOP=1", "-h", "/var/lib/postgresql/pdk-m04s05-20261028-01/socket", "-p", "55485", "-U", "postgres", "-d", "paddock_test", "-f", "-"],
+    "stdin": "BEGIN READ ONLY; followed by one SELECT '<flag>=' || ((<predicate>)::int)::text per predicate below; then COMMIT;"
+  },
+  "predicates": {
+    "CLUSTER": "current_database()='paddock_test' AND current_setting('server_version_num')='180006' AND current_setting('listen_addresses')='' AND current_setting('data_directory')='/var/lib/postgresql/pdk-m04s05-20261028-01/data' AND (SELECT system_identifier::text FROM pg_control_system())=btrim(pg_read_file('/var/lib/postgresql/pdk-m04s05-20261028-01/config/system_identifier'), E'\\r\\n ')",
+    "CONSTRAINT": "EXISTS (SELECT FROM pg_constraint c JOIN pg_attribute a ON a.attrelid=c.conrelid AND a.attname='schema_version' WHERE c.conrelid='raw.domain_events'::regclass AND c.conname='domain_events_schema_version_nonempty_ck' AND c.contype='c' AND c.convalidated AND c.conkey=ARRAY[a.attnum]::smallint[] AND a.atttypid='text'::regtype AND a.attnotnull AND pg_get_constraintdef(c.oid)=$ck$CHECK ((schema_version <> ''::text))$ck$)",
+    "FUNCTION": "EXISTS (SELECT FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner WHERE p.oid=to_regprocedure('raw.append_domain_event_and_outbox(text,text,text,bigint,text,text,bytea)') AND r.rolname='paddock_migrator' AND p.prosecdef AND p.proconfig @> ARRAY['search_path=pg_catalog']::text[] AND has_function_privilege('paddock_app',p.oid,'EXECUTE') AND NOT EXISTS (SELECT FROM aclexplode(COALESCE(p.proacl,acldefault('f',p.proowner))) x WHERE x.privilege_type='EXECUTE' AND x.grantee NOT IN (p.proowner,(SELECT oid FROM pg_roles WHERE rolname='paddock_app'))))",
+    "EVENT_ACL": "has_table_privilege('paddock_app','raw.domain_events','SELECT') AND NOT has_table_privilege('paddock_app','raw.domain_events','INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') AND NOT has_any_column_privilege('paddock_app','raw.domain_events','INSERT,UPDATE,REFERENCES')",
+    "OUTBOX_ACL": "NOT has_table_privilege('paddock_app','raw.event_outbox','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') AND NOT has_any_column_privilege('paddock_app','raw.event_outbox','SELECT,INSERT,UPDATE,REFERENCES') AND NOT EXISTS (SELECT FROM pg_class t,LATERAL aclexplode(COALESCE(t.relacl,acldefault('r',t.relowner))) x WHERE t.oid='raw.event_outbox'::regclass AND x.grantee=0) AND NOT EXISTS (SELECT FROM pg_attribute a,LATERAL aclexplode(a.attacl) x WHERE a.attrelid='raw.event_outbox'::regclass AND a.attnum>0 AND x.grantee=0)",
+    "EMPTY_AND_SAFETY_ABSENT": "NOT EXISTS (SELECT FROM raw.domain_events) AND NOT EXISTS (SELECT FROM raw.event_outbox) AND to_regprocedure('raw.safety_lookup_command_receipt(text)') IS NULL"
+  },
+  "observed_tool_output": ["CLUSTER=1", "CONSTRAINT=1", "FUNCTION=1", "EVENT_ACL=1", "OUTBOX_ACL=1", "EMPTY_AND_SAFETY_ABSENT=1", "READONLY_EXIT 0 STDERR_EMPTY True ALL_POSTCHECKS_PASS True"],
+  "observed_exit": 0,
+  "observed_stderr_empty": true,
+  "original_observer": {
+    "invocation": "Same read-only WSL/postgres peer connection, BEGIN READ ONLY; one aggregate CASE WHEN over the same six checks; COMMIT",
+    "original_identity_expression": "(SELECT system_identifier::text FROM pg_control_system())=btrim(pg_read_file('/var/lib/postgresql/pdk-m04s05-20261028-01/config/system_identifier'))",
+    "correction": "Specify carriage-return, line-feed and space trim characters for the newline-terminated system_identifier file; no DB mutation or migration retry",
+    "observed_exit": 0,
+    "observed_parent_diagnostic": "POSTCHECK_NOT_CONFIRMED; raw diagnostics suppressed",
+    "raw_stdout_stderr_retention": "Not retained in original receipt; do not retrospectively assert its exact raw output",
+    "receipt": "receipts/PDK-M05-S01/2026-10-29-compatible-guard-readback.json"
+  },
+  "operator_migration_observation": {
+    "provenance": "User-provided interactive terminal output in current conversation, not independent Main SQL execution",
+    "source_hash_guard": "78c450ce408d0fb9e41c088a1406bb23442c056b8d2f78ed5d48f8979c21dc39",
+    "reported_output": ["BEGIN", "DO", "CREATE FUNCTION", "ALTER FUNCTION", "REVOKE", "DO", "REVOKE", "GRANT", "REVOKE", "GRANT", "REVOKE", "DO", "COMMIT", "MIGRATION_EXIT=0"]
+  },
+  "limitations": ["This JSON is a Main-authored evidence transcription, not cryptographically attested CI output", "No new Event append fixture was executed", "No Safety SQL or retention test executed", "Original raw observer output was deliberately not retained"]
+}

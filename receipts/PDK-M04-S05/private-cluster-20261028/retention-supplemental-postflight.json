@@ -1,0 +1,19 @@
+{
+  "issue": "PDK-M04-S05",
+  "kind": "supplemental independent read-only postflight; no new fixture",
+  "sql": "BEGIN READ ONLY;\nSELECT CASE WHEN current_user='postgres' AND session_user='postgres'\n AND current_setting('config_file')='/var/lib/postgresql/pdk-m04s05-20261028-01/config/postgresql.conf'\n AND current_setting('hba_file')='/var/lib/postgresql/pdk-m04s05-20261028-01/config/pg_hba.conf'\n AND current_setting('unix_socket_directories')='/var/lib/postgresql/pdk-m04s05-20261028-01/socket'\n AND current_setting('port')='55485'\n AND current_setting('unix_socket_group')='pdk-m04s05-20261028-01'\n AND current_setting('unix_socket_permissions')='0770'\n AND NOT pg_is_in_recovery()\n AND (SELECT count(*)=2 AND bool_and(NOT rolinherit) FROM pg_roles\n      WHERE rolname IN ('paddock_app','paddock_migrator'))\n THEN 'ADDITIONAL_POSTCHECK_OK' ELSE 'ADDITIONAL_POSTCHECK_FAILED' END;\nCOMMIT;\n",
+  "sql_exit": 0,
+  "sql_stderr_empty": true,
+  "sql_exact_ok": true,
+  "os_port_check_shape": "Debian ss -H -ltn sport = :55485",
+  "os_port_check_exit": 0,
+  "os_port_no_listener": true,
+  "os_process_check_shape": "Debian test ! -d /proc/6896",
+  "os_process_check_exit": 0,
+  "fixture_pid_absent_at_observation": true,
+  "limitations": [
+    "PID absence is point-in-time observation, not OS-wide process-tree attestation",
+    "Normal runner poll/wait supplies child-reap evidence"
+  ],
+  "ci_attestation": false
+}
